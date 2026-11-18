@@ -48,6 +48,8 @@
     desc: '%p from Nabatak, %d Delivery to all regions of Saudi Arabia within a week at most.',
     alsoNeed: "You'll also need", sameCat: 'More from this category', qtyUp: 'Increase', qtyDown: 'Decrease',
     finderIntro: 'Answer three questions and we suggest products that are in stock.',
+    season: 'Grow by season', seasonNew: 'New',
+    seasonIntro: 'Tell us your region and where you plant, and we suggest what can be sown there this season.',
     emptyCart: 'Your cart is empty', keep: 'Continue shopping',
     freeLeft: 'Add %a for free shipping', freeOk: 'Your order qualifies for free shipping', freeNote: 'The free-shipping threshold here is an example.',
     remove: 'Remove', subtotal: 'Subtotal', shipping: 'Shipping', shipLater: 'Calculated at checkout', free: 'Free', total: 'Total',
@@ -77,6 +79,8 @@
     desc: '%p من متجر نباتك، %d توصيل لجميع مناطق المملكة خلال أسبوع كحد أقصى.',
     alsoNeed: 'تحتاجه معها', sameCat: 'منتجات من نفس القسم', qtyUp: 'زيادة', qtyDown: 'إنقاص',
     finderIntro: 'أجب عن ثلاثة أسئلة ونرشّح لك من منتجات المتجر المتوفرة.',
+    season: 'ما نباتك؟ حسب موسمك', seasonNew: 'جديد',
+    seasonIntro: 'أخبرنا بمنطقتك ومكان زراعتك، ونرشّح لك ما يُزرع عندك في هذا الموسم.',
     emptyCart: 'سلة التسوق فارغة', keep: 'متابعة التسوق',
     freeLeft: 'أضف %a للحصول على شحن مجاني', freeOk: 'طلبك مؤهل للشحن المجاني', freeNote: 'حد الشحن المجاني هنا قيمة توضيحية.',
     remove: 'حذف', subtotal: 'المجموع الفرعي', shipping: 'الشحن', shipLater: 'يُحسب عند الدفع', free: 'مجاني', total: 'الإجمالي',
@@ -124,7 +128,7 @@
     var cur = qs.get('c');
     return [['index.html', T.home, page === 'home'], ['category.html', T.all, page === 'category' && !cur && !qs.get('q')]]
       .concat(CATS.map(function (c) { return [cUrl(c[0]), EN ? c[2] : c[1], cur === c[0]]; }))
-      .concat([['finder.html', T.finder, page === 'finder', 'finder']]);
+      .concat([['finder.html', T.finder, page === 'finder', 'finder'], ['finder-season.html', T.season + ' <small class="newtag">' + T.seasonNew + '</small>', page === 'season', 'finder']]);
   }
   function header() {
     var links = navLinks();
@@ -163,7 +167,7 @@
       '<div><b>' + T.fFollow + '</b><a href="https://www.instagram.com/nabatak.sa">' + T.ig + '</a> · <a href="https://www.tiktok.com/@nabatakstore">' + T.tt + '</a></div>' +
       '<div class="demo">' + T.demo + '<a href="https://nabatak.sa/">nabatak.sa</a></div>' +
       '</div></footer>' +
-      (page !== 'finder' ? '<a class="fab" href="finder.html">' + T.help + '</a>' : '') +
+      (page !== 'finder' && page !== 'season' ? '<a class="fab" href="finder.html">' + T.help + '</a>' : '') +
       '<div class="toast" id="toast" role="status"></div>';
   }
 
@@ -255,6 +259,11 @@
       '<h1>' + T.finder + '</h1><p>' + T.finderIntro + '</p></div><div id="nb-finder" data-manual="1"></div><div style="height:30px"></div>';
   }
 
+  function season() {
+    return '<div class="wrap pghead"><p class="crumb" style="padding:0"><a href="index.html">' + T.breadHome + '</a> › ' + T.season + '</p>' +
+      '<h1>' + T.season + '</h1><p>' + T.seasonIntro + '</p></div><div id="nb-season"></div><div style="height:30px"></div>';
+  }
+
   var FREE = 150; // illustrative free-shipping threshold until the store sets one
   function cart() {
     var c = load(), ids = Object.keys(c).filter(byId), sub = ids.reduce(function (s, id) { return s + priceOf(byId(id)) * c[id]; }, 0);
@@ -277,9 +286,9 @@
   }
 
   /* ---------- boot ---------- */
-  var main = { home: home, category: category, product: product, finder: finder, cart: cart }[page] || home;
+  var main = { home: home, category: category, product: product, finder: finder, season: season, cart: cart }[page] || home;
   if (EN) {
-    var titles = { home: 'Nabatak | Vegetable & flower seeds and growing supplies', finder: T.finder + ' | Nabatak', cart: T.cart + ' | Nabatak' };
+    var titles = { home: 'Nabatak | Vegetable & flower seeds and growing supplies', finder: T.finder + ' | Nabatak', season: T.season + ' | Nabatak', cart: T.cart + ' | Nabatak' };
     if (titles[page]) document.title = titles[page];
   }
   document.getElementById('top').innerHTML = header();
@@ -303,6 +312,13 @@
   if (page === 'finder' && window.NabatakFinder) {
     NabatakFinder.mount(document.getElementById('nb-finder'), {
       catalogue: C, lang: lang,
+      onAdd: function (items) { items.forEach(function (x) { add(x.p.id, 1); }); toast(items.length > 1 ? T.addedN.replace('%n', items.length) : T.addedToast); }
+    });
+  }
+  if (page === 'season' && window.NabatakSeasonFinder) {
+    var d = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : null; // ?date=2027-03-15 previews another month
+    NabatakSeasonFinder.mount(document.getElementById('nb-season'), {
+      catalogue: C, lang: lang, bare: true, today: d && !isNaN(d) ? d : null,
       onAdd: function (items) { items.forEach(function (x) { add(x.p.id, 1); }); toast(items.length > 1 ? T.addedN.replace('%n', items.length) : T.addedToast); }
     });
   }

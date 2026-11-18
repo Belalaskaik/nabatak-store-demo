@@ -177,3 +177,4 @@ body.noscroll{overflow:hidden}
   .sticky-atc .atc{margin:0;flex:1}
   body.pdp-page .fab{bottom:80px}
 }
+.newtag{background:var(--sand);color:var(--ink);font-size:11px;padding:1px 6px;margin-inline-start:4px;font-weight:600}
