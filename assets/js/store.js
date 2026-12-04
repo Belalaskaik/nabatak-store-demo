@@ -184,7 +184,6 @@
 
   /* ---------- pages ---------- */
   function home() {
-    var ways = [['finder-home', 'بذور خضار بكيت'], ['finder-garden', 'بذور خضار 100 جرام و50 جرام'], ['finder-farm', 'بذورخضار 400 جرام و 1 كيلو'], ['finder-nursery', 'بذور خضار هجين']];
     var steps = ['story-1-choose', 'story-2-prepare', 'story-3-sow', 'story-4-water', 'story-5-prune', 'story-6-harvest'];
     // Seasonal banner by date (Saudi growing calendar); ?date= previews another day.
     var bd = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : new Date(); if (isNaN(bd)) bd = new Date();
@@ -209,16 +208,10 @@
       REG.map(function (r) { return '<a href="finder-season.html?region=' + r[0] + '">' + r[1] + '</a>'; }).join('') +
       '<a class="more" href="finder-season.html">' + T.askMore + '</a></div></div></div></section>' : '';
     return hero + start +
-      '<section class="sec"><div class="wrap"><h2>' + T.byWay + '</h2><div class="cards">' +
-      ways.map(function (x, i) {
-        return '<a class="card" href="' + cUrl(x[1]) + '"><img src="' + IMG + x[0] + '.jpg" alt=""><b>' + T.ways[i][0] + '</b><small>' + T.ways[i][1] + '</small></a>';
-      }).join('') + '</div></div></section>' +
       row('بذور خضار بكيت', 5) +
       '<section class="sec"><div class="wrap"><h2>' + T.story + '</h2><div class="gal">' +
       steps.map(function (s, i) { return '<figure><img src="' + IMG + s + '.jpg" alt="' + T.steps[i] + '" loading="lazy"><figcaption>' + T.steps[i] + '</figcaption></figure>'; }).join('') +
       '</div></div></section>' +
-      '<section class="iwt rev"><img src="' + IMG + 'box-hero.jpg" alt=""><div class="txt"><h2>' + T.boxH + '</h2>' +
-      '<p>' + T.boxP + '</p><a class="btn" href="' + cUrl('باقات التوفير') + '">' + T.boxBtn + '</a></div></section>' +
       row('بذور زهور', 5) + row('معدات', 5, T.tools) +
       '<section class="sec"><div class="wrap"><h2>' + T.reviews + '</h2><div class="revs" dir="rtl" lang="ar">' +
       '<div class="rv"><b>مريم عاطف</b><span class="st">★★★★★</span><p>بصراحة نباتك فاجأني بالجودة والتنوع… كل شي احتجته لقيته عندهم.</p></div>' +
