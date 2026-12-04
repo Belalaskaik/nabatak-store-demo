@@ -132,7 +132,7 @@
   }
   function header() {
     var links = navLinks();
-    return '<div class="strip"><span>🚚 ' + T.ship + '</span><span class="tabby-line">' + T.split + ' <img src="' + TABBY + '" alt="Tabby" height="18"></span><span>🌱 ' + T.original + '</span><span>💬 ' + T.wa + ' <bdi dir="ltr">0538776569</bdi></span></div>' +
+    return '' +
       '<div class="announce">' + T.announce + '</div>' +
       '<header class="hdr"><div class="wrap row">' +
       '<button class="burger" type="button" aria-label="' + T.menu + '" aria-expanded="false" aria-controls="drawer">' + ICON.menu + '</button>' +
@@ -296,6 +296,11 @@
     if (titles[page]) document.title = titles[page];
   }
   document.getElementById('top').innerHTML = header();
+  var ann = document.querySelector('.announce');
+  if (ann && window.NabatakAnnounce) {
+    var ad = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : new Date(); // ?date= previews another month
+    NabatakAnnounce.mount(ann, lang, isNaN(ad) ? new Date() : ad, C);
+  }
   document.getElementById('main').innerHTML = main();
   document.getElementById('bottom').innerHTML = footer();
   if (page === 'product') document.body.classList.add('pdp-page');
