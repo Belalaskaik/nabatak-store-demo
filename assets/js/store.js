@@ -30,7 +30,7 @@
   var T = EN ? {
     brand: 'Nabatak', ship: 'Delivery across Saudi Arabia', split: 'Split it with', original: 'Original seeds', wa: 'WhatsApp',
     announce: 'Delivery to all regions of Saudi Arabia within a week at most', search: 'Search seeds, tools…', searchBtn: 'Search',
-    home: 'Home', all: 'All products', finder: 'What will you grow?', cart: 'Cart', menu: 'Menu', close: 'Close',
+    home: 'Home', all: 'All products', finder: 'Pick your seed', cart: 'Cart', menu: 'Menu', close: 'Close',
     heroH: 'Plant the right seed', heroP: 'Original vegetable and flower seeds in home and farm pack sizes, delivered across Saudi Arabia.',
     help: 'Help me choose', browse: 'Browse products', byWay: 'Start by how you grow',
     ways: [['Home growing', 'Balcony or indoors'], ['Garden', 'Bed or yard'], ['Farm', '400 g and 1 kg packs'], ['Nursery', 'Hybrid seeds']],
@@ -48,7 +48,7 @@
     desc: '%p from Nabatak, %d Delivery to all regions of Saudi Arabia within a week at most.',
     alsoNeed: "You'll also need", sameCat: 'More from this category', qtyUp: 'Increase', qtyDown: 'Decrease',
     finderIntro: 'Answer three questions and we suggest products that are in stock.',
-    season: 'Grow by season', seasonNew: 'New',
+    season: 'Pick your seed', seasonNew: 'New',
     seasonIntro: 'Tell us your region and where you plant, and we suggest what can be sown there this season.',
     emptyCart: 'Your cart is empty', keep: 'Continue shopping',
     freeLeft: 'Add %a for free shipping', freeOk: 'Your order qualifies for free shipping', freeNote: 'The free-shipping threshold here is an example.',
@@ -61,7 +61,7 @@
   } : {
     brand: 'نباتك', ship: 'توصيل لكل مناطق المملكة', split: 'قسّطها مع', original: 'بذور أصلية', wa: 'واتساب',
     announce: 'شحن لجميع مناطق المملكة خلال أسبوع كحد أقصى', search: 'ابحث عن بذور، أدوات…', searchBtn: 'بحث',
-    home: 'الرئيسية', all: 'جميع المنتجات', finder: 'ما نباتك؟', cart: 'السلة', menu: 'القائمة', close: 'إغلاق',
+    home: 'الرئيسية', all: 'جميع المنتجات', finder: 'اختر بذرتك', cart: 'السلة', menu: 'القائمة', close: 'إغلاق',
     heroH: 'ازرع بذرتك الصحيحة', heroP: 'بذور خضار وزهور أصلية بعبوات للبيت والمزرعة، مع توصيل لكل مناطق المملكة.',
     help: 'ساعدني أختار', browse: 'تصفّح المنتجات', byWay: 'ابدأ حسب نوع زراعتك',
     ways: [['زراعة منزلية', 'بلكونة أو داخل البيت'], ['حديقة', 'حوض أو فناء'], ['مزرعة', 'عبوات 400 جرام وكيلو'], ['مشتل', 'بذور هجين']],
@@ -79,7 +79,7 @@
     desc: '%p من متجر نباتك، %d توصيل لجميع مناطق المملكة خلال أسبوع كحد أقصى.',
     alsoNeed: 'تحتاجه معها', sameCat: 'منتجات من نفس القسم', qtyUp: 'زيادة', qtyDown: 'إنقاص',
     finderIntro: 'أجب عن ثلاثة أسئلة ونرشّح لك من منتجات المتجر المتوفرة.',
-    season: 'ما نباتك؟ حسب موسمك', seasonNew: 'جديد',
+    season: 'اختر بذرتك', seasonNew: 'جديد',
     seasonIntro: 'أخبرنا بمنطقتك ومكان زراعتك، ونرشّح لك ما يُزرع عندك في هذا الموسم.',
     emptyCart: 'سلة التسوق فارغة', keep: 'متابعة التسوق',
     freeLeft: 'أضف %a للحصول على شحن مجاني', freeOk: 'طلبك مؤهل للشحن المجاني', freeNote: 'حد الشحن المجاني هنا قيمة توضيحية.',
@@ -116,7 +116,7 @@
   window.NB_CART = { add: add, count: count };
 
   /* ---------- shared chrome ---------- */
-  var LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M37.5 3.5C40 17 36.5 29.5 25 35.5c-4.2 2.2-8.4 4-10.6 8.5C9.6 33.8 11.4 21.6 19.6 13.8 24.6 9 30.6 5.6 37.5 3.5z" fill="#3E8A50"/><path d="M41.6 15.2c2.6 12.8-3.4 25.4-19.6 29.2 7.6-5 15.6-12.6 19.6-29.2z" fill="#9A6420"/></svg>';
+  var LOGO = '<img src="' + IMG + 'logo.png" alt="' + T.brand + '" width="270" height="350">';
   var ICON = {
     search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     cart: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
@@ -128,7 +128,7 @@
     var cur = qs.get('c');
     return [['index.html', T.home, page === 'home'], ['category.html', T.all, page === 'category' && !cur && !qs.get('q')]]
       .concat(CATS.map(function (c) { return [cUrl(c[0]), EN ? c[2] : c[1], cur === c[0]]; }))
-      .concat([['finder.html', T.finder, page === 'finder', 'finder'], ['finder-season.html', T.season + ' <small class="newtag">' + T.seasonNew + '</small>', page === 'season', 'finder']]);
+      .concat([['finder-season.html', T.season, page === 'season', 'finder']]);
   }
   function header() {
     var links = navLinks();
@@ -136,7 +136,7 @@
       '<div class="announce">' + T.announce + '</div>' +
       '<header class="hdr"><div class="wrap row">' +
       '<button class="burger" type="button" aria-label="' + T.menu + '" aria-expanded="false" aria-controls="drawer">' + ICON.menu + '</button>' +
-      '<a class="logo" href="index.html">' + LOGO + T.brand + '</a>' +
+      '<a class="logo" href="index.html">' + LOGO + '</a>' +
       '<form class="search" action="category.html" role="search"><input name="q" placeholder="' + T.search + '" value="' + esc(qs.get('q') || '') + '" aria-label="' + T.searchBtn + '"><button aria-label="' + T.searchBtn + '">' + ICON.search + '</button></form>' +
       '<div class="icons"><a class="langbtn" href="' + esc(swapLangUrl()) + '" lang="' + T.otherCode + '">' + ICON.globe + '<span>' + T.other + '</span></a>' +
       '<a class="cartlink" href="cart.html" aria-label="' + T.cart + '">' + ICON.cart + '<b class="cartCount">0</b></a></div>' +
@@ -145,7 +145,7 @@
       '</div></nav></header>' +
       '<div class="scrim" hidden></div>' +
       '<aside class="drawer" id="drawer" aria-label="' + T.menu + '" hidden>' +
-      '<div class="dhead"><a class="logo" href="index.html">' + LOGO + T.brand + '</a><button class="dclose" type="button" aria-label="' + T.close + '">' + ICON.x + '</button></div>' +
+      '<div class="dhead"><a class="logo" href="index.html">' + LOGO + '</a><button class="dclose" type="button" aria-label="' + T.close + '">' + ICON.x + '</button></div>' +
       '<nav class="dlinks">' + links.filter(function (l) { return l[3] === 'finder'; }).concat(links.filter(function (l) { return l[3] !== 'finder'; })).map(function (l) {
         return '<a href="' + l[0] + '" class="' + (l[2] ? 'on ' : '') + (l[3] === 'finder' ? 'dfinder' : '') + '">' + l[1] + '</a>';
       }).join('') + '</nav>' +
@@ -162,12 +162,12 @@
       '<div class="pgroup"><b>' + T.shipWith + '</b><div class="lgs">' + logos(SHIP) + '</div></div></div></section>' +
       '<footer class="ftr"><div class="wrap">' +
       '<div><b>' + T.brand + '</b>' + T.fAbout + '</div>' +
-      '<div><b>' + T.fLinks + '</b><a href="https://nabatak.sa/">' + T.fStore + '</a><br><a href="finder.html">' + T.finder + '</a><br><a href="category.html">' + T.all + '</a></div>' +
+      '<div><b>' + T.fLinks + '</b><a href="https://nabatak.sa/">' + T.fStore + '</a><br><a href="finder-season.html">' + T.finder + '</a><br><a href="category.html">' + T.all + '</a></div>' +
       '<div><b>' + T.fContact + '</b>nabatak@outlook.com<br><bdi dir="ltr">+966 53 877 6569</bdi></div>' +
       '<div><b>' + T.fFollow + '</b><a href="https://www.instagram.com/nabatak.sa">' + T.ig + '</a> · <a href="https://www.tiktok.com/@nabatakstore">' + T.tt + '</a></div>' +
       '<div class="demo">' + T.demo + '<a href="https://nabatak.sa/">nabatak.sa</a></div>' +
       '</div></footer>' +
-      (page !== 'finder' && page !== 'season' ? '<a class="fab" href="finder.html">' + T.help + '</a>' : '') +
+      (page !== 'finder' && page !== 'season' ? '<a class="fab" href="finder-season.html">' + T.help + '</a>' : '') +
       '<div class="toast" id="toast" role="status"></div>';
   }
 
@@ -187,7 +187,7 @@
       (window.NabatakSeedGuide ? '<div class="wrap">' + window.NabatakSeedGuide.trustBar(lang) + '</div>' : '');
     return hero + '<section class="iwt"><img src="' + IMG + 'finder-home.jpg" alt="">' +
       '<div class="txt"><h1>' + T.heroH + '</h1><p>' + T.heroP + '</p>' +
-      '<a class="btn" href="finder.html">' + T.help + '</a> <a class="btn ghost" href="category.html">' + T.browse + '</a></div></section>' +
+      '<a class="btn" href="finder-season.html">' + T.help + '</a> <a class="btn ghost" href="category.html">' + T.browse + '</a></div></section>' +
       '<section class="sec"><div class="wrap"><h2>' + T.byWay + '</h2><div class="cards">' +
       ways.map(function (x, i) {
         return '<a class="card" href="' + cUrl(x[1]) + '"><img src="' + IMG + x[0] + '.jpg" alt=""><b>' + T.ways[i][0] + '</b><small>' + T.ways[i][1] + '</small></a>';
@@ -230,7 +230,7 @@
     return '<div class="wrap"><p class="crumb"><a href="index.html">' + T.breadHome + '</a> › ' + title + '</p>' +
       '<div class="cathead"><h1>' + title + ' <small>(' + T.products.replace('%n', list.length) + ')</small></h1>' +
       '<select id="sort" aria-label="sort"><option value="">' + T.sortDefault + '</option><option value="low"' + (sort === 'low' ? ' selected' : '') + '>' + T.sortLow + '</option><option value="high"' + (sort === 'high' ? ' selected' : '') + '>' + T.sortHigh + '</option></select></div>' +
-      (list.length ? '<div class="plist">' + list.map(card).join('') + '</div>' : '<p class="empty">' + T.none.replace('%f', '<a href="finder.html">' + T.finder + '</a>') + '</p>') +
+      (list.length ? '<div class="plist">' + list.map(card).join('') + '</div>' : '<p class="empty">' + T.none.replace('%f', '<a href="finder-season.html">' + T.finder + '</a>') + '</p>') +
       '</div><div style="height:40px"></div>';
   }
 
@@ -272,7 +272,7 @@
   function cart() {
     var c = load(), ids = Object.keys(c).filter(byId), sub = ids.reduce(function (s, id) { return s + priceOf(byId(id)) * c[id]; }, 0);
     var crumb = '<p class="crumb"><a href="index.html">' + T.breadHome + '</a> › ' + T.cart + '</p>';
-    if (!ids.length) return '<div class="wrap">' + crumb + '<div class="empty"><p style="font-size:20px">' + T.emptyCart + '</p><a class="btn" href="category.html">' + T.keep + '</a> <a class="btn ghost" href="finder.html">' + T.help + '</a></div></div>';
+    if (!ids.length) return '<div class="wrap">' + crumb + '<div class="empty"><p style="font-size:20px">' + T.emptyCart + '</p><a class="btn" href="category.html">' + T.keep + '</a> <a class="btn ghost" href="finder-season.html">' + T.help + '</a></div></div>';
     var left = Math.max(0, FREE - sub);
     return '<div class="wrap">' + crumb + '<div class="cart"><div>' +
       '<div class="ship"><b>' + (left > 0 ? T.freeLeft.replace('%a', sar(left)) : T.freeOk) + '</b>' +
@@ -313,12 +313,6 @@
   scrim.addEventListener('click', function () { setDrawer(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) setDrawer(false); });
 
-  if (page === 'finder' && window.NabatakFinder) {
-    NabatakFinder.mount(document.getElementById('nb-finder'), {
-      catalogue: C, lang: lang,
-      onAdd: function (items) { items.forEach(function (x) { add(x.p.id, 1); }); toast(items.length > 1 ? T.addedN.replace('%n', items.length) : T.addedToast); }
-    });
-  }
   if (page === 'season' && window.NabatakSeasonFinder) {
     var d = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : null; // ?date=2027-03-15 previews another month
     NabatakSeasonFinder.mount(document.getElementById('nb-season'), {

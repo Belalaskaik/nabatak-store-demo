@@ -1,8 +1,8 @@
 /*
- * Nabatak seasonal Finder (ما نباتك؟ حسب موسمك): asks where in Saudi Arabia and where exactly the customer
+ * Nabatak seed finder «اختر بذرتك»: asks where in Saudi Arabia and where exactly the customer
  * plants, reads today's date, and only offers crops whose sowing window is open in that climate zone.
  * Sowing windows, crops and difficulty come from window.NB_KB (season-kb.js, a copy of finder/data/kb.json).
- * Same host contract as nb-finder.js: {catalogue, lang, onAdd} for the demo, or window.zid on nabatak.sa.
+ * Host contract: {catalogue, lang, onAdd} for the demo, or window.zid (live products and cart) on nabatak.sa.
  * DRAFT: every window needs an agronomist's sign-off before customers rely on it.
  */
 (function () {
@@ -91,7 +91,7 @@
 
   var T = {
     ar: {
-      title: 'ما نباتك؟ حسب موسمك', intro: 'نسألك عن منطقتك ومكان زراعتك، ونقترح البذور التي يناسب زرعها الآن عندك.',
+      title: 'اختر بذرتك', intro: 'نسألك عن منطقتك ومكان زراعتك، ونقترح البذور التي يناسب زرعها الآن عندك.',
       qRegion: 'في أي منطقة ستزرع؟', qSplit: 'أي جزء من %r؟', qSpot: 'أين ستزرع بالضبط؟', qSun: 'كم ساعة تصل الشمس لمكان الزراعة؟',
       qWhen: 'متى تريد أن تزرع؟', qCrops: 'ماذا تريد أن تزرع؟ (اختر أكثر من واحد)', qLevel: 'ما مستوى خبرتك؟',
       nowIs: 'نحن الآن في %s', star: 'موسم %n تقريبًا', zoneIs: 'مناخ منطقتك: %z',
@@ -108,7 +108,7 @@
       sep: '، ', months: MONTHS_AR
     },
     en: {
-      title: 'Grow by season', intro: 'Tell us your region and where you plant, and we suggest seeds that can be sown there now.',
+      title: 'Pick your seed', intro: 'Tell us your region and where you plant, and we suggest seeds that can be sown there now.',
       qRegion: 'Which region will you plant in?', qSplit: 'Which part of %r?', qSpot: 'Where exactly will you plant?', qSun: 'How much sun does the spot get?',
       qWhen: 'When do you want to plant?', qCrops: 'What would you like to grow? (pick one or more)', qLevel: 'How experienced are you?',
       nowIs: "It's %s", star: 'roughly the season of %n', zoneIs: 'Your climate: %z',

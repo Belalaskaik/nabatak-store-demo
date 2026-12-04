@@ -16,7 +16,8 @@ button{font:inherit}
 .hdr{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:30}
 .hdr .row{display:flex;align-items:center;gap:20px;padding:12px 16px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;color:var(--brand);text-decoration:none}
-.logo svg{width:30px;height:30px}
+.logo img{height:54px;width:auto;display:block}
+.dhead .logo img{height:46px}
 .search{flex:1;max-width:520px;display:flex}
 .search input{flex:1;border:0;background:var(--tone);padding:10px 14px;font:inherit;min-width:0}
 .search button{border:0;background:var(--brand);color:#fff;padding:0 14px;cursor:pointer}
