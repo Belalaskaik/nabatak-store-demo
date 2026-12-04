@@ -228,6 +228,9 @@
     }
     var a = { region: null, zone: null, spot: null, sun: null, when: null, crops: [], level: null };
     var step = 'region', cat = null, showLater = false;
+    // ?region=riyadh (from the homepage chips) answers the first question.
+    var pre = REGIONS.filter(function (r) { return r[0] === opts.region; })[0];
+    if (pre) { a.region = pre[0]; a.zone = pre[4] || null; step = pre[5] ? 'split' : 'spot'; }
     el.className = (el.className.replace(/\bnbs\b/, '') + ' nbs').trim();
     el.dir = lang === 'en' ? 'ltr' : 'rtl';
     el.innerHTML = '<p class="nbs-sub">' + t.loading + '</p>';

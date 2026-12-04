@@ -49,6 +49,8 @@
     alsoNeed: "You'll also need", sameCat: 'More from this category', qtyUp: 'Increase', qtyDown: 'Decrease',
     finderIntro: 'Answer three questions and we suggest products that are in stock.',
     season: 'Pick your seed', seasonNew: 'New',
+    bundleTag: 'Savings box', bundleP: 'Pick your favourite seeds into one box and save.', bundleGo: 'Build your box', bundleHelp: 'Let the assistant fill it',
+    askH: 'Not sure what to plant?', askP: 'Pick your seed by region and season, in four quick questions.', askQ: 'Where will you plant?', askMore: 'Other regions',
     seasonIntro: 'Tell us your region and where you plant, and we suggest what can be sown there this season.',
     emptyCart: 'Your cart is empty', keep: 'Continue shopping',
     freeLeft: 'Add %a for free shipping', freeOk: 'Your order qualifies for free shipping', freeNote: 'The free-shipping threshold here is an example.',
@@ -80,6 +82,8 @@
     alsoNeed: 'تحتاجه معها', sameCat: 'منتجات من نفس القسم', qtyUp: 'زيادة', qtyDown: 'إنقاص',
     finderIntro: 'أجب عن ثلاثة أسئلة ونرشّح لك من منتجات المتجر المتوفرة.',
     season: 'اختر بذرتك', seasonNew: 'جديد',
+    bundleTag: 'باقة التوفير', bundleP: 'اختر بذورك المفضلة في بوكس واحد ووفّر.', bundleGo: 'كوّن بوكسك', bundleHelp: 'خلّ المساعد يعبّي بوكسك',
+    askH: 'مو متأكد وش تزرع؟', askP: 'اختر بذرتك حسب منطقتك وموسمك، في أربعة أسئلة سريعة.', askQ: 'وين بتزرع؟', askMore: 'مناطق أخرى',
     seasonIntro: 'أخبرنا بمنطقتك ومكان زراعتك، ونرشّح لك ما يُزرع عندك في هذا الموسم.',
     emptyCart: 'سلة التسوق فارغة', keep: 'متابعة التسوق',
     freeLeft: 'أضف %a للحصول على شحن مجاني', freeOk: 'طلبك مؤهل للشحن المجاني', freeNote: 'حد الشحن المجاني هنا قيمة توضيحية.',
@@ -185,9 +189,20 @@
     var hero = '<section class="nb-hero"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banner-2027-phone.jpg">' +
       '<img src="' + IMG + 'banner-2027-desktop.jpg" alt="' + (EN ? '2027: a new year, a growing harvest. Plant with confidence with Nabatak' : '2027، عام جديد وخيرك يزيد: ازرع بثقة مع نباتك') + '" width="1920" height="1080"></picture></a></section>' +
       (window.NabatakSeedGuide ? '<div class="wrap">' + window.NabatakSeedGuide.trustBar(lang) + '</div>' : '');
-    return hero + '<section class="iwt"><img src="' + IMG + 'finder-home.jpg" alt="">' +
-      '<div class="txt"><h1>' + T.heroH + '</h1><p>' + T.heroP + '</p>' +
-      '<a class="btn" href="finder-season.html">' + T.help + '</a> <a class="btn ghost" href="category.html">' + T.browse + '</a></div></section>' +
+    // Bundle first (as on the live store), with the seed assistant beside it as the way to fill the box.
+    var box = C.filter(function (p) { return p.slug === 'كون-بوكسك-بنفسك'; })[0];
+    var off = box && box.sale_price ? Math.round((1 - box.sale_price / box.price) * 100) : 0;
+    var REG = EN ? [['riyadh', 'Riyadh'], ['qassim', 'Al-Qassim'], ['makkah', 'Makkah'], ['eastern', 'Eastern'], ['asir', 'Asir'], ['tabuk', 'Tabuk']]
+      : [['riyadh', 'الرياض'], ['qassim', 'القصيم'], ['makkah', 'مكة المكرمة'], ['eastern', 'الشرقية'], ['asir', 'عسير'], ['tabuk', 'تبوك']];
+    var start = box ? '<section class="nb-start"><div class="wrap nb-start-grid">' +
+      '<div class="nb-bundle"><a class="pic" href="' + pUrl(box) + '"><img src="' + esc(box.img) + '" alt="' + esc(nm(box)) + '">' + (off ? '<em>-' + off + '%</em>' : '') + '</a>' +
+      '<div class="txt"><small>' + T.bundleTag + '</small><h2>' + esc(nm(box)) + '</h2><p>' + T.bundleP + '</p>' +
+      '<p class="pr"><b>' + sar(priceOf(box)) + '</b>' + (off ? ' <s>' + sar(box.price) + '</s>' : '') + '</p>' +
+      '<div class="ctas"><a class="btn" href="' + pUrl(box) + '">' + T.bundleGo + '</a><a class="btn ghost" href="finder-season.html">' + T.bundleHelp + '</a></div></div></div>' +
+      '<div class="nb-ask"><h3>' + T.askH + '</h3><p>' + T.askP + '</p><b class="q">' + T.askQ + '</b><div class="chips">' +
+      REG.map(function (r) { return '<a href="finder-season.html?region=' + r[0] + '">' + r[1] + '</a>'; }).join('') +
+      '<a class="more" href="finder-season.html">' + T.askMore + '</a></div></div></div></section>' : '';
+    return hero + start +
       '<section class="sec"><div class="wrap"><h2>' + T.byWay + '</h2><div class="cards">' +
       ways.map(function (x, i) {
         return '<a class="card" href="' + cUrl(x[1]) + '"><img src="' + IMG + x[0] + '.jpg" alt=""><b>' + T.ways[i][0] + '</b><small>' + T.ways[i][1] + '</small></a>';
@@ -321,7 +336,7 @@
   if (page === 'season' && window.NabatakSeasonFinder) {
     var d = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : null; // ?date=2027-03-15 previews another month
     NabatakSeasonFinder.mount(document.getElementById('nb-season'), {
-      catalogue: C, lang: lang, bare: true, today: d && !isNaN(d) ? d : null,
+      catalogue: C, lang: lang, bare: true, today: d && !isNaN(d) ? d : null, region: qs.get('region'),
       onAdd: function (items) { items.forEach(function (x) { add(x.p.id, 1); }); toast(items.length > 1 ? T.addedN.replace('%n', items.length) : T.addedToast); }
     });
   }
