@@ -209,10 +209,10 @@
       '<a class="more" href="finder-season.html">' + T.askMore + '</a></div></div></div></section>' : '';
     return hero + start +
       row('بذور خضار بكيت', 5) +
+      row('بذور زهور', 5) + row('معدات', 5, T.tools) +
       '<section class="sec"><div class="wrap"><h2>' + T.story + '</h2><div class="gal">' +
       steps.map(function (s, i) { return '<figure><img src="' + IMG + s + '.jpg" alt="' + T.steps[i] + '" loading="lazy"><figcaption>' + T.steps[i] + '</figcaption></figure>'; }).join('') +
       '</div></div></section>' +
-      row('بذور زهور', 5) + row('معدات', 5, T.tools) +
       '<section class="sec"><div class="wrap"><h2>' + T.reviews + '</h2><div class="revs" dir="rtl" lang="ar">' +
       '<div class="rv"><b>مريم عاطف</b><span class="st">★★★★★</span><p>بصراحة نباتك فاجأني بالجودة والتنوع… كل شي احتجته لقيته عندهم.</p></div>' +
       '<div class="rv"><b>شادن احمد</b><span class="st">★★★★★</span><p>تسلمو ماتوقعت توصلني بالجودة هاذي ماقصرتو.</p></div>' +
