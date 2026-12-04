@@ -60,7 +60,15 @@
       aPotNo: 'تنجح أكثر في حوض بالأرض، لأن جذورها تحتاج مساحة.', aPotL: 'نعم، في أصيص سعة %n لتر أو أكثر لكل نبتة، بفتحات تصريف.',
       qLight: 'أغطّي البذور بالتربة؟', aLight: 'لا. بذورها تحتاج الضوء لتنبت، فانثرها على سطح التربة واضغطها بخفة ورشّها بالماء.',
       qPair: 'وش أزرع معها؟', aPair: 'من نفس موسمها: %p.', aWhenDraft: ' (مواعيد مسودة حتى يعتمدها المهندس الزراعي)',
-      src: 'المعلومات من مصادر زراعية منشورة، والمواعيد مسودة حتى يراجعها المهندس الزراعي.', and: '، ', sep: ' – ', dot: ' · '
+      src: 'المعلومات من مصادر زراعية منشورة، والمواعيد مسودة حتى يراجعها المهندس الزراعي.', and: '، ', sep: ' – ', dot: ' · ',
+      aka: 'يُعرف أيضًا بـ', life: 'النوع', sun: 'الشمس', height: 'الطول', colors: 'الألوان', fruit: 'المحصول', uses: 'تصلح لـ', sources: 'المصادر',
+      lifeV: { annual: 'حولية (موسم واحد)', biennial: 'ثنائية الحول', perennial: 'معمّرة', perennial_grown_as_annual: 'معمّرة تُزرع كحولية' },
+      sunV: { full: 'شمس كاملة', full_partial: 'شمس كاملة أو جزئية', partial: 'ظل جزئي' },
+      useV: { cut: 'القطف والمزهريات', scent: 'رائحة عطرة', pots: 'الأصص', bees: 'تجذب النحل والفراشات', edging: 'حواف الأحواض', groundcover: 'تغطية التربة',
+        climber: 'التسلّق على السياج', heat: 'تتحمّل الحر', fresh: 'الأكل طازجًا', cooking: 'الطبخ', pickling: 'التخليل', storage: 'التخزين', salad: 'السلطات', herb: 'عشبة ونكهة' },
+      colV: { white: '#F7F4EE', cream: '#F3E6C4', yellow: '#F2C94C', orange: '#F08A3C', red: '#C8333A', pink: '#F2A7BE', rose: '#D9577F', magenta: '#B5307A',
+        purple: '#8A55B5', lavender: '#B9A2DB', violet: '#6A3FA0', blue: '#4A7BD0', bicolor: 'linear-gradient(135deg,#F2A7BE 50%,#F7F4EE 50%)', green: '#8CB85C', salmon: '#F4A28C', apricot: '#F6B98A', burgundy: '#7A1F36', maroon: '#7A1F36', mixed: 'conic-gradient(#F2C94C,#C8333A,#8A55B5,#F2A7BE,#F2C94C)' },
+      chipSun: { full: '☀️ شمس كاملة', full_partial: '🌤️ شمس أو ظل جزئي', partial: '⛅ ظل جزئي' }
     },
     en: {
       about: 'Get to know it', stamp: 'Nabatak', season: 'Season', germ: 'Sprouts in', bloom: 'Flowers after', harvest: 'Harvest after', depth: 'Sowing depth',
@@ -75,7 +83,13 @@
       aPotNo: 'It does better in a bed in the ground, as its roots need room.', aPotL: 'Yes, in a pot of %n L or more per plant, with drainage holes.',
       qLight: 'Do I cover the seeds with soil?', aLight: 'No. The seeds need light to sprout: scatter them on the surface, press lightly and mist with water.',
       qPair: 'What can I grow with it?', aPair: 'From the same season: %p.', aWhenDraft: ' (draft dates until the agronomist approves them)',
-      src: 'Figures from published growing guides; sowing dates are a draft until the agronomist reviews them.', and: ', ', sep: '–', dot: ' · '
+      src: 'Figures from published growing guides; sowing dates are a draft until the agronomist reviews them.', and: ', ', sep: '–', dot: ' · ',
+      aka: 'Also called', life: 'Type', sun: 'Sun', height: 'Height', colors: 'Colours', fruit: 'Harvest', uses: 'Good for', sources: 'Sources',
+      lifeV: { annual: 'Annual (one season)', biennial: 'Biennial', perennial: 'Perennial', perennial_grown_as_annual: 'Perennial grown as an annual' },
+      sunV: { full: 'Full sun', full_partial: 'Full or part sun', partial: 'Part shade' },
+      useV: { cut: 'cut flowers', scent: 'fragrance', pots: 'pots', bees: 'bees and butterflies', edging: 'bed edges', groundcover: 'ground cover',
+        climber: 'climbing a fence', heat: 'heat tolerance', fresh: 'eating fresh', cooking: 'cooking', pickling: 'pickling', storage: 'storing', salad: 'salads', herb: 'herb and flavour' },
+      chipSun: { full: '☀️ Full sun', full_partial: '🌤️ Sun or part shade', partial: '⛅ Part shade' }
     }
   };
 
@@ -97,20 +111,26 @@
   function info(p, lang) {
     var G = window.NabatakSeedGuide, kb = window.NB_KB;
     if (!G || !kb || !/بذور/.test((p.categories || [])[0] || '')) return null;
-    var x = G.dataOf(p), crop = x ? x.crop : G.cropOf(p);
+    var x = G.dataOf(p), kc = G.cropOf(p), crop = x ? x.crop : kc;
     if (!crop) return null;
     var flower = x ? x.kind === 'flower' : crop.group === 'flower';
+    // A vegetable whose planting data sits with the flowers (leek) is still a vegetable.
+    if (flower && kc && kc.group !== 'flower') { flower = false; crop = kc; }
     var d = x ? x.d : {};
     var season = flower ? (d.season_type === 'warm' ? 'warm' : d.season_type === 'cool' ? 'cool' : null)
       : (crop.type === 'cool' || crop.type === 'warm' || crop.type === 'hot' ? crop.type : null);
     var label = (p.name_en || '') + ' ' + p.name;
     var terms = GLOSS.filter(function (g) { return g[0].test(label); }).map(function (g) { return lang === 'en' ? g[2] : g[1]; });
     var kbType = flower ? (season === 'warm' ? 'flower_warm' : 'flower_cool') : crop.type;
+    // Researched descriptions (seed-info-data.js): flowers by product name, crops by crop id; varieties by product name.
+    var R = window.NB_SEED_INFO || {}, r = flower ? (R.flowers || {})[String(p.name).trim()] : (R.crops || {})[crop.id];
+    var vr = r && r.varieties ? r.varieties[String(p.name).trim()] : null;
     return {
+      r: r || null, vr: vr || null,
       flower: flower, crop: crop, d: d, season: season, kbType: kbType,
-      latin: flower ? d.latin : LATIN[crop.id],
+      latin: flower ? (d.latin ? String(d.latin).split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/\s*\(.*$/, '').trim() : null) : LATIN[crop.id],
       common: flower ? p.name.replace(/^بذور\s+(زهور\s+)?/, '') : crop.ar,
-      terms: terms, variety: terms.length && p.name_en ? p.name_en.replace(/\.$/, '') : null,
+      terms: terms, variety: (terms.length || vr) && p.name_en ? p.name_en.replace(/\.$/, '') : null,
       inBox: window.NB_BOX.flowers.indexOf(String(p.name).trim()) >= 0
     };
   }
@@ -132,6 +152,7 @@
     if (!i.flower && d.harvest) out.push(t.chipHarvest.replace('%v', rng(d.harvest, t.days, t)));
     if (d.pot === true || d.pot_l) out.push(t.chipPot);
     if (d.surface) out.push(t.chipLight);
+    if (i.r && i.r.sun && t.chipSun[i.r.sun]) out.push(t.chipSun[i.r.sun]);
     return out.length ? '<div class="nb-chips">' + out.slice(0, 3).map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' : '';
   }
 
@@ -161,7 +182,10 @@
       if (i.flower && d.pot === true) line += t.potIs;
       if (i.flower && d.pot === false) line += t.potNoIs;
     }
+    var r = i.r || {}, en2 = en ? 'en' : 'ar';
+    if (r['desc_' + en2]) line = esc(r['desc_' + en2]);
     var rows = [];
+    if (r.life && t.lifeV[r.life]) rows.push([t.life, t.lifeV[r.life]]);
     if (s) rows.push([t.season, s[0] + ' ' + (i.flower ? s[1] : s[2])]);
     if (d.germ) rows.push([t.germ, rng(d.germ, t.days, t)]);
     if (i.flower && d.bloom) rows.push([t.bloom, rng(d.bloom, t.days, t)]);
@@ -169,11 +193,18 @@
     if (d.surface) rows.push([t.depth, t.surface]); else if (d.depth) rows.push([t.depth, rng(d.depth, t.cm, t)]);
     if (d.pot === true) rows.push([t.pot, t.potYes]); else if (d.pot === false) rows.push([t.pot, t.potNo]); else if (d.pot_l) rows.push([t.pot, t.potL.replace('%n', d.pot_l)]);
     if (!i.flower && i.crop.diff) rows.push([t.level, t.lv[i.crop.diff]]);
+    if (r.sun && t.sunV[r.sun]) rows.push([t.sun, t.sunV[r.sun]]);
+    if (r.height_cm) rows.push([t.height, rng(r.height_cm, t.cm, t)]);
+    if (r.colors && r.colors.length) rows.push([t.colors, '<span class="nb-dots">' + r.colors.map(function (c) {
+      var v = T.ar.colV[String(c).toLowerCase()]; return v ? '<i style="background:' + v + '" title="' + esc(c) + '"></i>' : '';
+    }).join('') + '</span>']);
+    if (r.uses && r.uses.length) rows.push([t.uses, r.uses.map(function (u) { return t.useV[u]; }).filter(Boolean).join(t.and)]);
     if (i.variety) rows.push([t.variety, '<span dir="ltr">' + esc(i.variety) + '</span>']);
 
     // Questions, only where the data answers them.
     var qa = [];
-    if (i.terms.length) qa.push([t.qVar.replace('%v', i.variety || ''), i.terms.join(en ? '. ' : '. ')]);
+    var varA = i.vr && i.vr[en2] ? esc(i.vr[en2]) : i.terms.join('. ');
+    if (varA && i.variety) qa.push([t.qVar.replace('%v', i.variety), varA]);
     var win = (window.NB_KB.windows || {});
     var when = ZONES.map(function (z) { var m = (win[z[0]] || {})[i.kbType]; return m && m.length ? z[en ? 2 : 1] + ': ' + ranges(m, t, L) : null; }).filter(Boolean);
     if (when.length) qa.push([t.qWhen, when.join(t.dot) + t.aWhenDraft]);
@@ -187,13 +218,17 @@
 
     var h = '<section class="nb-about" id="about"><h3>' + t.about + '</h3><div class="nb-pk"><span class="stamp">' + t.stamp + '</span>' +
       '<h4>' + esc(en ? nm(p, true) : i.common) + '</h4>' + (i.latin ? '<p class="nb-latin">' + esc(i.latin) + '</p>' : '') +
+      (!en && r.aka_ar && r.aka_ar.length ? '<p class="nb-aka">' + t.aka + ' ' + r.aka_ar.map(esc).join(t.and) + '</p>' : '') +
       (line ? '<p class="ln">' + line + '</p>' : '') +
+      (r['fruit_' + en2] ? '<p class="ln fr"><b>' + t.fruit + ':</b> ' + esc(r['fruit_' + en2]) + '</p>' : '') +
       (rows.length ? '<table>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' : '') +
       '</div>';
     if (qa.length) h += '<div class="nb-fq">' + qa.map(function (q, n) {
       return '<details' + (n === 0 ? ' open' : '') + '><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>';
     }).join('') + '</div>';
-    h += '<p class="nb-src">' + t.src + '</p></section>';
+    var urls = (r.sources || []).concat(i.vr && i.vr.src ? [i.vr.src] : []).concat(d.src || []).filter(function (u, k, a) { return u && a.indexOf(u) === k; });
+    h += '<p class="nb-src">' + t.src + '</p>' + (urls.length ? '<details class="nb-srcs"><summary>' + t.sources + ' (' + urls.length + ')</summary><ol>' +
+      urls.map(function (u) { var host = String(u).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]; return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(host) + '</a></li>'; }).join('') + '</ol></details>' : '') + '</section>';
     // FAQ schema for search engines and AI answers (plain-text answers).
     if (qa.length) {
       var ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(function (q) {

@@ -325,3 +325,10 @@ html[dir=ltr] .nb-latin{text-align:left}
 .sh-fill{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--brand-d)}
 .sh-acts{display:flex;gap:8px;margin-top:14px}
 .sh-acts .btn{flex:1;text-align:center;border-radius:14px}
+
+.nb-aka{font-size:13px;color:#6b5634;margin:0}
+.nb-dots{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+.nb-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.nb-srcs{font-size:12px;color:var(--soft);margin-top:4px}.nb-srcs summary{cursor:pointer}
+.nb-srcs ol{margin:6px 0 0;padding-inline-start:18px}.nb-srcs a{color:var(--brand-d)}
+.nb-pk .ln.fr{margin-top:-4px;font-size:14px}
