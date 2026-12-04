@@ -19,7 +19,7 @@
     ar: {
       year: '🌱 %y… عام جديد وخيرك يزيد',
       greet: { wasm: '🌧️ موسم الوسم… أحلى وقت للزراعة', suhail: '🌙 طلع سهيل… وبدأ موسم الزراعة', spring: '🌱 أهلًا بالربيع… موسم الزراعة الصيفية',
-        summer: '☀️ صيف نباتك… ازرع اللي يحب الحر', winter: '❄️ شتاء نباتك… موسم الخضار الورقية', autumn: '🍂 الخريف… بداية موسم الزراعة' },
+        summer: '☀️ صيف نباتك… ازرع اللي يحب الحر', winter: '❄️ شتاء نباتك… قصير وأخضر', autumn: '🍂 الخريف… بداية موسم الزراعة', qaydh: '🌴 عزّ القيظ… وقت تجهيز الأرض' },
       cropLine: '%e موسم %c في أغلب المناطق',
       rest: '🪴 القيظ: جهّز تربتك الآن، وموسم الزراعة يبدأ مع سهيل',
       ship: '🚚 توصيل لكل مناطق المملكة خلال أسبوع',
@@ -28,7 +28,7 @@
     en: {
       year: '🌱 %y: a new year, a growing harvest',
       greet: { wasm: '🌧️ Al-Wasm season: the best time to sow', suhail: '🌙 Suhail has risen: sowing season begins', spring: '🌱 Spring is here: summer-crop season',
-        summer: '☀️ Summer: grow what loves the heat', winter: '❄️ Winter: leafy-greens season', autumn: '🍂 Autumn: sowing season starts' },
+        summer: '☀️ Summer: grow what loves the heat', winter: '❄️ Winter: short and green', autumn: '🍂 Autumn: sowing season starts', qaydh: '🌴 Peak summer: time to prepare the soil' },
       cropLine: '%e In season in most regions: %c',
       rest: '🪴 Peak heat: prepare your soil now, sowing starts with Suhail',
       ship: '🚚 Delivery across Saudi Arabia within a week',
@@ -43,10 +43,16 @@
   function messages(lang, date, catalogue) {
     var L = lang === 'en' ? 'en' : 'ar', t = T[L], kb = window.NB_KB;
     var m = date.getMonth() + 1, d = date.getDate(), s = season(m), out = [];
-    if (inRange(m, d, 1215, 131)) out.push(t.year.replace('%y', m === 12 ? date.getFullYear() + 1 : date.getFullYear()));
-    else if (inRange(m, d, 1016, 1206)) out.push(t.greet.wasm);
-    else if (inRange(m, d, 824, 1015)) out.push(t.greet.suhail);
-    else out.push(t.greet[s]);
+    // Same calendar as the homepage banner: New Year 15 Dec–15 Jan, winter 16 Jan–10 Feb, spring sowing to 31 Mar,
+    // summer Apr–Jun, Al-Qaydh Jul–Aug, Suhail Sep–15 Oct, Al-Wasm 16 Oct–14 Dec.
+    var md = m * 100 + d;
+    if (md >= 1215 || md <= 115) out.push(t.year.replace('%y', m === 12 ? date.getFullYear() + 1 : date.getFullYear()));
+    else if (md <= 210) out.push(t.greet.winter);
+    else if (md <= 331) out.push(t.greet.spring);
+    else if (md <= 630) out.push(t.greet.summer);
+    else if (md <= 831) out.push(t.greet.qaydh);
+    else if (md <= 1015) out.push(t.greet.suhail);
+    else out.push(t.greet.wasm);
     var open = [], firstType = null;
     if (kb) {
       var zones = Object.keys(kb.windows).filter(function (z) { return z.charAt(0) !== '_'; });

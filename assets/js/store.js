@@ -186,8 +186,14 @@
   function home() {
     var ways = [['finder-home', 'بذور خضار بكيت'], ['finder-garden', 'بذور خضار 100 جرام و50 جرام'], ['finder-farm', 'بذورخضار 400 جرام و 1 كيلو'], ['finder-nursery', 'بذور خضار هجين']];
     var steps = ['story-1-choose', 'story-2-prepare', 'story-3-sow', 'story-4-water', 'story-5-prune', 'story-6-harvest'];
-    var hero = '<section class="nb-hero"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banner-2027-phone.jpg">' +
-      '<img src="' + IMG + 'banner-2027-desktop.jpg" alt="' + (EN ? '2027: a new year, a growing harvest. Plant with confidence with Nabatak' : '2027، عام جديد وخيرك يزيد: ازرع بثقة مع نباتك') + '" width="1920" height="1080"></picture></a></section>' +
+    // Seasonal banner by date (Saudi growing calendar); ?date= previews another day.
+    var bd = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : new Date(); if (isNaN(bd)) bd = new Date();
+    var md = (bd.getMonth() + 1) * 100 + bd.getDate();
+    var bk = md >= 1215 || md <= 115 ? 'ny' : md <= 210 ? 'winter' : md <= 331 ? 'warm' : md <= 630 ? 'hot' : md <= 831 ? 'qaydh' : md <= 1015 ? 'warm' : 'wasm';
+    var BALT = EN ? { ny: 'A new year, a growing harvest', wasm: 'Al-Wasm is here: time to sow', winter: 'A green winter', warm: 'Your planting grows', hot: 'Summer heat won\'t stop your harvest', qaydh: 'Prepare your soil: Suhail is near' }
+      : { ny: 'عام جديد وخيرك يزيد', wasm: 'جا الوسم ووقت الزرع', winter: 'شتاء أخضر وخيرك أكثر', warm: 'زرعك يكبر وخيرك يكثر', hot: 'حرّ الصيف ما يوقف خيرك', qaydh: 'جهّز أرضك سهيل قرّب' };
+    var hero = '<section class="nb-hero" data-season="' + bk + '"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banners/' + bk + '-phone.jpg">' +
+      '<img src="' + IMG + 'banners/' + bk + '-desktop.jpg" alt="' + BALT[bk] + '" width="1920" height="1080"></picture></a></section>' +
       (window.NabatakSeedGuide ? '<div class="wrap">' + window.NabatakSeedGuide.trustBar(lang) + '</div>' : '');
     // Bundle first (as on the live store), with the seed assistant beside it as the way to fill the box.
     var box = C.filter(function (p) { return p.slug === 'كون-بوكسك-بنفسك'; })[0];
