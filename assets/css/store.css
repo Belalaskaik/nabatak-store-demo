@@ -1,6 +1,6 @@
 /* Nabatak store design demo. Only patterns that can be published on Zid's current plan
    (theme sections, GTM blocks, custom page, product content). Brand green #31793d, font Cairo. */
-:root{--brand:#31793d;--brand-d:#25562F;--ink:#14231A;--soft:#55635a;--line:#e7ebe5;--tone:#f4f6f2;--sand:#EFE6D4}
+:root{--brand:#307A3E;--brand-d:#1F5A2B;--soil:#7A4A0C;--soil-l:#F3E9DA;--leaf-l:#EAF3EB;--leaf-r:22px 6px 22px 6px;--ink:#14231A;--soft:#55635a;--line:#e7ebe5;--tone:#f4f6f2;--sand:#EFE6D4}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
@@ -178,3 +178,55 @@ body.noscroll{overflow:hidden}
   body.pdp-page .fab{bottom:80px}
 }
 .newtag{background:var(--sand);color:var(--ink);font-size:11px;padding:1px 6px;margin-inline-start:4px;font-weight:600}
+
+/* ---------- Brand components (colours and the leaf corner from the logo) ---------- */
+.nb-hero img{width:100%;height:auto;display:block}
+@media (max-width:767px){.nb-hero img{aspect-ratio:1088/1152;object-fit:cover}}
+.nb-trust{list-style:none;margin:16px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.nb-trust li{display:flex;gap:10px;align-items:center;background:var(--leaf-l);border-radius:var(--leaf-r);padding:12px 14px}
+.nb-trust .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center}
+.nb-trust b{display:block;font-size:14px;line-height:1.3;color:var(--brand-d)}
+.nb-trust small{display:block;font-size:12px;color:var(--soil)}
+@media (max-width:767px){.nb-trust{grid-template-columns:1fr 1fr;gap:8px}.nb-trust li{padding:10px}.nb-trust .ic{width:34px;height:34px}.nb-trust .ic svg{width:20px;height:20px}}
+
+.nb-packs{margin:14px 0}
+.nb-packs h3,.nb-guide h3{font-size:17px;margin:0 0 10px;color:var(--brand-d)}
+.nb-packs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.nb-pack{position:relative;display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1.5px solid var(--line);border-radius:var(--leaf-r);padding:16px 10px 10px;background:#fff;transition:border-color .15s}
+.nb-pack:hover{border-color:var(--brand)}
+.nb-pack.on{border-color:var(--brand);background:var(--leaf-l)}
+.nb-pack em{position:absolute;top:-10px;inset-inline-start:10px;font-style:normal;font-size:11px;font-weight:700;background:var(--brand);color:#fff;padding:1px 8px;border-radius:999px}
+.nb-pack b{color:var(--brand-d);font-size:15px}
+.nb-pack small{color:var(--soft);font-size:12px}
+.nb-pack strong{color:var(--soil);font-size:15px;margin-top:4px}
+
+.nb-guide{margin:26px 0;padding:18px;background:#FBF8F1;border-radius:var(--leaf-r);border:1px solid #EFE6D4}
+.nb-tabs{display:flex;gap:6px;background:#fff;border-radius:999px;padding:4px;margin-bottom:14px;border:1px solid var(--line)}
+.nb-tab{flex:1;border:0;background:none;padding:9px 6px;border-radius:999px;font-weight:600;font-size:14px;color:var(--soft);cursor:pointer}
+.nb-tab.on{background:var(--brand);color:#fff}
+.nb-steps[hidden]{display:none}
+.nb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nb-steps li{position:relative;background:#fff;border-radius:var(--leaf-r);padding:14px 14px 12px;border:1px solid var(--line)}
+.nb-steps .n{position:absolute;top:8px;inset-inline-end:12px;font-size:28px;font-weight:700;color:#CFE3D2;line-height:1}
+.nb-steps .ic{color:var(--brand);display:block;margin-bottom:6px}
+.nb-steps b{display:block;font-size:14px;color:var(--brand-d)}
+.nb-steps p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#3c463f}
+.nb-pending{display:inline-block;background:var(--soil-l);color:var(--soil);font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.nb-guide h4{font-size:15px;margin:18px 0 8px;color:var(--brand-d)}
+.nb-season{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.nb-season li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}
+.nb-season li b{display:block;color:var(--brand-d);font-size:13px}
+.nb-season li span{color:#3c463f}
+.nb-season li.now{border-color:var(--brand);background:var(--leaf-l)}
+.nb-season em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;background:var(--brand);color:#fff;padding:0 7px;border-radius:999px;margin-top:4px}
+.nb-find{display:inline-block;margin:10px 0 4px;color:var(--brand);font-weight:700;font-size:14px;text-decoration:none}
+.nb-notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.nb-notes li{display:flex;gap:8px;align-items:flex-start;background:#FFF6DA;border-radius:12px;padding:9px 12px;font-size:13px;color:#5a4300}
+.nb-notes svg{flex:none;width:18px;height:18px;color:#B07D00;margin-top:2px}
+.nb-acc{margin-top:12px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px 14px}
+.nb-acc summary{cursor:pointer;font-weight:700;color:var(--brand-d);font-size:14px}
+.nb-acc p{margin:6px 0 0;font-size:13px}
+.nb-draft{font-size:12px;color:var(--soft);margin:10px 0 0}
+.nb-val{display:inline-block;font-weight:700;color:var(--soil);font-size:14px}
+.nb-src{margin:6px 0 0;padding-inline-start:18px;font-size:12px}
+.nb-src a{color:var(--brand)}

@@ -182,7 +182,10 @@
   function home() {
     var ways = [['finder-home', 'بذور خضار بكيت'], ['finder-garden', 'بذور خضار 100 جرام و50 جرام'], ['finder-farm', 'بذورخضار 400 جرام و 1 كيلو'], ['finder-nursery', 'بذور خضار هجين']];
     var steps = ['story-1-choose', 'story-2-prepare', 'story-3-sow', 'story-4-water', 'story-5-prune', 'story-6-harvest'];
-    return '<section class="iwt"><img src="' + IMG + 'finder-home.jpg" alt="">' +
+    var hero = '<section class="nb-hero"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banner-2027-phone.jpg">' +
+      '<img src="' + IMG + 'banner-2027-desktop.jpg" alt="' + (EN ? '2027: a new year, a growing harvest. Plant with confidence with Nabatak' : '2027، عام جديد وخيرك يزيد: ازرع بثقة مع نباتك') + '" width="1920" height="1080"></picture></a></section>' +
+      (window.NabatakSeedGuide ? '<div class="wrap">' + window.NabatakSeedGuide.trustBar(lang) + '</div>' : '');
+    return hero + '<section class="iwt"><img src="' + IMG + 'finder-home.jpg" alt="">' +
       '<div class="txt"><h1>' + T.heroH + '</h1><p>' + T.heroP + '</p>' +
       '<a class="btn" href="finder.html">' + T.help + '</a> <a class="btn ghost" href="category.html">' + T.browse + '</a></div></section>' +
       '<section class="sec"><div class="wrap"><h2>' + T.byWay + '</h2><div class="cards">' +
@@ -244,10 +247,11 @@
       '<p class="cat">' + catLabel(cat) + '</p><h1>' + esc(nm(p)) + '</h1>' +
       '<div class="price">' + sar(priceOf(p)) + (p.sale_price && Number(p.sale_price) < Number(p.price) ? '<s>' + sar(p.price) + '</s>' : '') + '</div>' +
       '<div class="qty"><button type="button" data-q="1" aria-label="' + T.qtyUp + '">+</button><span id="qty">1</span><button type="button" data-q="-1" aria-label="' + T.qtyDown + '">−</button></div>' +
-      (isSeed ? '<div class="agri"><b>' + T.plant + '</b> ' + T.plantTxt + '<br><small>' + T.plantNote + '</small></div>' : '') +
+      (isSeed && window.NabatakSeedGuide ? window.NabatakSeedGuide.packCards(p, C, lang, pUrl, priceOf) : '') +
       '<button class="atc" data-addq="' + p.id + '">' + ICON.cart + ' ' + T.add + '</button>' +
       '<div class="bnpl"><span>' + T.bnpl.replace('%m', monthly) + '</span><img src="' + TABBY + '" alt="Tabby" height="22"></div>' +
       '<p style="margin-top:16px">' + T.desc.replace('%p', esc(nm(p))).replace('%d', isSeed ? T.descSeed : T.descTool) + '</p>' +
+      (isSeed && window.NabatakSeedGuide ? window.NabatakSeedGuide.plantingGuide(p, lang, 'finder-season.html') : '') +
       '<p class="also-h">' + T.alsoNeed + '</p><div class="also">' + tools.map(card).join('') + '</div>' +
       '</div></div>' +
       (related.length ? '<section class="sec" style="padding-top:0"><h2>' + T.sameCat + '</h2><div class="plist">' + related.map(card).join('') + '</div></section>' : '') +
