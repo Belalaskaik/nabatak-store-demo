@@ -190,10 +190,10 @@
     var bd = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : new Date(); if (isNaN(bd)) bd = new Date();
     var md = (bd.getMonth() + 1) * 100 + bd.getDate();
     var bk = md >= 1215 || md <= 115 ? 'ny' : md <= 210 ? 'winter' : md <= 331 ? 'warm' : md <= 630 ? 'hot' : md <= 831 ? 'qaydh' : md <= 1015 ? 'warm' : 'wasm';
-    var BALT = EN ? { ny: 'A new year, a growing harvest', wasm: 'Al-Wasm is here: time to sow', winter: 'A green winter', warm: 'Your planting grows', hot: 'Summer heat won\'t stop your harvest', qaydh: 'Prepare your soil: Suhail is near' }
+    var BALT = EN ? { ny: 'New year, more to grow', wasm: 'Al-Wasm is here, time to sow', winter: 'A greener winter, a richer harvest', warm: 'Plant more, harvest more', hot: 'Hot summer, steady harvest', qaydh: 'Prepare your soil, Suhail is near' }
       : { ny: 'عام جديد وخيرك يزيد', wasm: 'جا الوسم ووقت الزرع', winter: 'شتاء أخضر وخيرك أكثر', warm: 'زرعك يكبر وخيرك يكثر', hot: 'حرّ الصيف ما يوقف خيرك', qaydh: 'جهّز أرضك سهيل قرّب' };
-    var hero = '<section class="nb-hero" data-season="' + bk + '"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banners/' + bk + '-phone.jpg">' +
-      '<img src="' + IMG + 'banners/' + bk + '-desktop.jpg" alt="' + BALT[bk] + '" width="1920" height="1080"></picture></a></section>' +
+    var hero = '<section class="nb-hero" data-season="' + bk + '"><a href="category.html"><picture><source media="(max-width: 767px)" srcset="' + IMG + 'banners/' + bk + '-phone' + (EN ? '-en' : '') + '.jpg">' +
+      '<img src="' + IMG + 'banners/' + bk + '-desktop' + (EN ? '-en' : '') + '.jpg" alt="' + BALT[bk] + '" width="1920" height="1080"></picture></a></section>' +
       (window.NabatakSeedGuide ? '<div class="wrap">' + window.NabatakSeedGuide.trustBar(lang) + '</div>' : '');
     // Bundle first (as on the live store), with the seed assistant beside it as the way to fill the box.
     var box = C.filter(function (p) { return p.slug === 'كون-بوكسك-بنفسك'; })[0];
