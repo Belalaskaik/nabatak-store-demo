@@ -24,6 +24,7 @@
   var lang = qs.get('lang') === 'en' || qs.get('lang') === 'ar' ? qs.get('lang') : (savedLang() || 'ar');
   try { localStorage.setItem('nb-lang', lang); } catch (e) {}
   var EN = lang === 'en';
+  var BOXMODE = qs.get('mode') === 'box';
   document.documentElement.lang = lang;
   document.documentElement.dir = EN ? 'ltr' : 'rtl';
 
@@ -49,7 +50,7 @@
     alsoNeed: "You'll also need", sameCat: 'More from this category', qtyUp: 'Increase', qtyDown: 'Decrease',
     finderIntro: 'Answer three questions and we suggest products that are in stock.',
     season: 'Pick your seed', seasonNew: 'New',
-    bundleTag: 'Savings box', bundleP: 'Pick your favourite seeds into one box and save.', bundleGo: 'Build your box', bundleHelp: 'Let the assistant fill it',
+    bundleTag: 'Savings box', bundleP: 'Pick your favourite seeds into one box and save.', bundleGo: 'Build your box', bundleHelp: 'Let the assistant fill it', boxIntro: 'Answer two questions and we pick 10 flower seeds for your region and season.', boxAdded: 'Your box (10 seeds) is in the cart', boxHas: 'In your box:',
     askH: 'Not sure what to plant?', askP: 'Pick your seed by region and season, in four quick questions.', askQ: 'Where will you plant?', askMore: 'Other regions',
     seasonIntro: 'Tell us your region and where you plant, and we suggest what can be sown there this season.',
     emptyCart: 'Your cart is empty', keep: 'Continue shopping',
@@ -82,7 +83,7 @@
     alsoNeed: 'تحتاجه معها', sameCat: 'منتجات من نفس القسم', qtyUp: 'زيادة', qtyDown: 'إنقاص',
     finderIntro: 'أجب عن ثلاثة أسئلة ونرشّح لك من منتجات المتجر المتوفرة.',
     season: 'اختر بذرتك', seasonNew: 'جديد',
-    bundleTag: 'باقة التوفير', bundleP: 'اختر بذورك المفضلة في بوكس واحد ووفّر.', bundleGo: 'كوّن بوكسك', bundleHelp: 'خلّ المساعد يعبّي بوكسك',
+    bundleTag: 'باقة التوفير', bundleP: 'اختر بذورك المفضلة في بوكس واحد ووفّر.', bundleGo: 'كوّن بوكسك', bundleHelp: 'خلّ المساعد يعبّي بوكسك', boxIntro: 'جاوب على سؤالين، ونختار لك 10 بذور زهور تناسب منطقتك وموسمك.', boxAdded: 'أُضيف بوكسك (10 بذور) إلى السلة', boxHas: 'في بوكسك:',
     askH: 'مو متأكد وش تزرع؟', askP: 'اختر بذرتك حسب منطقتك وموسمك، في أربعة أسئلة سريعة.', askQ: 'وين بتزرع؟', askMore: 'مناطق أخرى',
     seasonIntro: 'أخبرنا بمنطقتك ومكان زراعتك، ونرشّح لك ما يُزرع عندك في هذا الموسم.',
     emptyCart: 'سلة التسوق فارغة', keep: 'متابعة التسوق',
@@ -203,7 +204,7 @@
       '<div class="nb-bundle"><a class="pic" href="' + pUrl(box) + '"><img src="' + esc(box.img) + '" alt="' + esc(nm(box)) + '">' + (off ? '<em>-' + off + '%</em>' : '') + '</a>' +
       '<div class="txt"><small>' + T.bundleTag + '</small><h2>' + esc(nm(box)) + '</h2><p>' + T.bundleP + '</p>' +
       '<p class="pr"><b>' + sar(priceOf(box)) + '</b>' + (off ? ' <s>' + sar(box.price) + '</s>' : '') + '</p>' +
-      '<div class="ctas"><a class="btn" href="' + pUrl(box) + '">' + T.bundleGo + '</a><a class="btn ghost" href="finder-season.html">' + T.bundleHelp + '</a></div></div></div>' +
+      '<div class="ctas"><a class="btn" href="' + pUrl(box) + '">' + T.bundleGo + '</a><a class="btn ghost" href="finder-season.html?mode=box">' + T.bundleHelp + '</a></div></div></div>' +
       '<div class="nb-ask"><h3>' + T.askH + '</h3><p>' + T.askP + '</p><b class="q">' + T.askQ + '</b><div class="chips">' +
       REG.map(function (r) { return '<a href="finder-season.html?region=' + r[0] + '">' + r[1] + '</a>'; }).join('') +
       '<a class="more" href="finder-season.html">' + T.askMore + '</a></div></div></div></section>' : '';
@@ -279,9 +280,15 @@
 
   function season() {
     return '<div class="wrap pghead"><p class="crumb" style="padding:0"><a href="index.html">' + T.breadHome + '</a> › ' + T.season + '</p>' +
-      '<h1>' + T.season + '</h1><p>' + T.seasonIntro + '</p></div><div id="nb-season"></div><div style="height:30px"></div>';
+      '<h1>' + (BOXMODE ? T.bundleHelp : T.season) + '</h1><p>' + (BOXMODE ? T.boxIntro : T.seasonIntro) + '</p></div><div id="nb-season"></div><div style="height:30px"></div>';
   }
 
+  function boxPicksNote(p) {
+    if (p.slug !== 'كون-بوكسك-بنفسك') return '';
+    var ids = []; try { ids = JSON.parse(localStorage.getItem('nb-box-picks') || '[]'); } catch (e) {}
+    var names = ids.map(byId).filter(Boolean).map(nm);
+    return names.length ? '<br><small class="muted">' + T.boxHas + ' ' + esc(names.join(EN ? ', ' : '، ')) + '</small>' : '';
+  }
   var FREE = 150; // illustrative free-shipping threshold until the store sets one
   function cart() {
     var c = load(), ids = Object.keys(c).filter(byId), sub = ids.reduce(function (s, id) { return s + priceOf(byId(id)) * c[id]; }, 0);
@@ -293,7 +300,7 @@
       '<div class="bar"><i style="width:' + Math.min(100, sub / FREE * 100) + '%"></i></div><small>' + T.freeNote + '</small></div>' +
       '<ul class="cl">' + ids.map(function (id) {
         var p = byId(id);
-        return '<li><img src="' + esc(p.img) + '" alt=""><div class="nm"><a href="' + pUrl(p) + '">' + esc(nm(p)) + '</a><br><small>' + c[id] + ' × ' + sar(priceOf(p)) + '</small></div>' +
+        return '<li><img src="' + esc(p.img) + '" alt=""><div class="nm"><a href="' + pUrl(p) + '">' + esc(nm(p)) + '</a><br><small>' + c[id] + ' × ' + sar(priceOf(p)) + '</small>' + boxPicksNote(p) + '</div>' +
           '<strong>' + sar(priceOf(p) * c[id]) + '</strong><button class="rm" data-rm="' + id + '">' + T.remove + '</button></li>';
       }).join('') + '</ul></div>' +
       '<aside class="sum"><div class="line"><span>' + T.subtotal + '</span><span>' + sar(sub) + '</span></div>' +
@@ -335,7 +342,12 @@
   if (page === 'season' && window.NabatakSeasonFinder) {
     var d = qs.get('date') ? new Date(qs.get('date') + 'T12:00:00') : null; // ?date=2027-03-15 previews another month
     NabatakSeasonFinder.mount(document.getElementById('nb-season'), {
-      catalogue: C, lang: lang, bare: true, today: d && !isNaN(d) ? d : null, region: qs.get('region'),
+      catalogue: C, lang: lang, bare: true, today: d && !isNaN(d) ? d : null, region: qs.get('region'), mode: BOXMODE ? 'box' : null,
+      onBox: function (box, seeds) {
+        add(box.id, 1);
+        try { localStorage.setItem('nb-box-picks', JSON.stringify(seeds.map(function (p) { return p.id; }))); } catch (e) {}
+        toast(T.boxAdded);
+      },
       onAdd: function (items) { items.forEach(function (x) { add(x.p.id, 1); }); toast(items.length > 1 ? T.addedN.replace('%n', items.length) : T.addedToast); }
     });
   }

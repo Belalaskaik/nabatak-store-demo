@@ -105,7 +105,12 @@
       boxTip: 'وفّر: اجمع بذورك في «%s».', farmTip: 'للمزارع والبيوت المحمية والمشاتل: اخترنا عبوات 400 جرام وكيلو والبذور الهجينة.',
       loading: 'جارٍ تحميل منتجات المتجر…', failed: 'تعذّر تحميل المنتجات.', more: 'عرض البقية (%n)',
       note: 'نموذج تجريبي: مواعيد الزراعة هنا مسودة، وستُعتمد من مهندس زراعي قبل استخدامها في المتجر. أسماء المواسم النجمية تقريبية.',
-      sep: '، ', months: MONTHS_AR
+      sep: '، ', months: MONTHS_AR,
+      bxTitle: 'نعبّي بوكسك لك', bxIntro: 'جاوب على سؤالين، ونختار لك 10 بذور زهور تناسب منطقتك وموسمك من البذور اللي يقبلها البوكس.',
+      bxShow: 'اختر لي 10 بذور', bxHead: 'بوكسك لموسم %s · %z', bxCount: '%n من 10',
+      bxNow: 'موسمها مفتوح في منطقتك', bxSoon: 'تُزرع من %m', bxOff: 'خارج موسمها في منطقتك، أضفناها لإكمال البوكس',
+      bxCool: 'زهرة شتوية', bxWarm: 'زهرة صيفية', bxSwap: 'بدّل', bxAdd: 'ضعها في بوكسك', bxAdded: 'البوكس جاهز في السلة ✓',
+      bxPreview: 'معاينة: سيُضاف البوكس بهذه البذور', bxSave: 'بدل %a لو اشتريتها منفصلة', bxNote: 'البوكس يقبل بذور الزهور فقط (30 صنفًا في المتجر).'
     },
     en: {
       title: 'Pick your seed', intro: 'Tell us your region and where you plant, and we suggest seeds that can be sown there now.',
@@ -122,9 +127,21 @@
       boxTip: 'Save: put your seeds together in “%s”.', farmTip: 'For farms, greenhouses and nurseries we picked 400 g and 1 kg packs and hybrid seeds.',
       loading: 'Loading store products…', failed: 'Could not load products.', more: 'Show the rest (%n)',
       note: 'Prototype: the sowing dates here are a draft and will be approved by an agronomist before the store uses them. Star-season names are approximate.',
-      sep: ', ', months: MONTHS_EN
+      sep: ', ', months: MONTHS_EN,
+      bxTitle: 'We fill your box for you', bxIntro: 'Answer two questions and we pick 10 flower seeds for your region and season, from the seeds the box takes.',
+      bxShow: 'Pick 10 seeds for me', bxHead: 'Your %s box · %z', bxCount: '%n of 10',
+      bxNow: 'In season in your area', bxSoon: 'Sow from %m', bxOff: 'Out of season in your area, added to complete the box',
+      bxCool: 'Winter flower', bxWarm: 'Summer flower', bxSwap: 'Swap', bxAdd: 'Put them in my box', bxAdded: 'Your box is in the cart ✓',
+      bxPreview: 'Preview: the box would be added with these seeds', bxSave: 'instead of %a bought separately', bxNote: 'The box takes flower seeds only (30 kinds in the store).'
     }
   };
+
+  // The flowers the live «كون بوكسك بنفسك» bundle accepts (Zid dynamic bundle, 10 picks; checked on nabatak.sa 2026-12-04).
+  var BOX_SLUG = 'كون-بوكسك-بنفسك', BOX_SIZE = 10;
+  var BOX_FLOWERS = ['فلوكس ابيض', 'اقحوان توتش', 'فم السمكة', 'ايبوميا جراندفلورا', 'الاليسم لوبلريا ماري تيما', 'داليا', 'فيربينيا مخلوط',
+    'جوديتا مخلوط', 'بيتونيا رد', 'خطمية', 'زينيا اليجانسليلبوت', 'داليا فيرابليس', 'سنتاوريا دوارف الوان', 'قرنفل صيني', 'جيلارديا', 'اقحوان',
+    'اقحوان مخلوط', 'دلفينم', 'سلفيا مخلوط', 'ماثيولا مخلوط', 'جازانيا', 'ايبوميا تريكولو ازرق', 'اقحوان دوارف', 'سيناريا داستي ملير سلفر داست',
+    'كوزموس', 'ثيسبيشيا', 'تاجيتس مخلوط', 'اجيراتم', 'جمفرينا', 'بذور زهور استر البينوس (النجمة الألبية)'];
 
   var CSS = '.nbs{font-family:inherit;color:#14231A;max-width:780px;margin:0 auto;padding:16px}' +
     '.nbs h2{font-size:1.6rem;margin:0 0 4px}.nbs-sub{color:#4D5C52;margin:0 0 12px}' +
@@ -217,7 +234,7 @@
   function mount(el, opts) {
     opts = opts || {};
     if (!KB) { el.textContent = 'Missing NB_KB'; return; }
-    var lang = opts.lang === 'en' ? 'en' : 'ar', t = T[lang], L = lang === 'en' ? 1 : 0;
+    var lang = opts.lang === 'en' ? 'en' : 'ar', t = T[lang], L = lang === 'en' ? 1 : 0, BOX = opts.mode === 'box', swaps = 0;
     var today = opts.today || new Date();
     var cur = function (v) { return Number(v).toFixed(2) + ' ' + t.cur; };
     var shown = function (p) { return lang === 'en' && p.name_en ? p.name_en : rawName(p); };
@@ -242,6 +259,7 @@
     function steps() {
       var s = ['region'];
       if (region() && region()[5]) s.push('split');
+      if (BOX) return s.concat(['when', 'result']);
       s.push('spot');
       if (spot() && spot()[6]) s.push('sun');
       return s.concat(['when', 'crops', 'level', 'result']);
@@ -285,7 +303,7 @@
     }
     function render() {
       var list = steps(), i = list.indexOf(step);
-      var h = (opts.bare ? '' : '<h2>' + t.title + '</h2><p class="nbs-sub">' + t.intro + '</p>') + context();
+      var h = (opts.bare ? '' : '<h2>' + (BOX ? t.bxTitle : t.title) + '</h2><p class="nbs-sub">' + (BOX ? t.bxIntro : t.intro) + '</p>') + context();
       h += '<div class="nbs-bar"><i style="width:' + Math.round(i / (list.length - 1) * 100) + '%"></i></div>';
       var ok = true;
       if (step === 'region') {
@@ -321,11 +339,11 @@
           LEVELS.map(function (l) { return opt(l[0], lang === 'en' ? l[3] : l[1], lang === 'en' ? l[4] : l[2], a.level === l[0]); }).join('') + '</div>';
         ok = !!a.level;
       } else {
-        h += result();
+        h += BOX ? boxResult() : result();
       }
       if (step !== 'result') {
         h += '<div class="nbs-nav">' + (i ? '<button type="button" class="nbs-btn ghost" data-nav="-1">' + t.back + '</button>' : '') +
-          '<button type="button" class="nbs-btn" data-nav="1"' + (ok ? '' : ' disabled') + '>' + (step === 'level' ? t.show : t.next) + '</button></div>';
+          '<button type="button" class="nbs-btn" data-nav="1"' + (ok ? '' : ' disabled') + '>' + (list[i + 1] === 'result' ? (BOX ? t.bxShow : t.show) : t.next) + '</button></div>';
       }
       el.innerHTML = h;
     }
@@ -395,6 +413,48 @@
         cat.filter(function (p) { return p.slug === 'كون-بوكسك-بنفسك'; })[0] : null;
       return { core: core, extra: extra, box: box };
     }
+    // Box mode: rank the box's flowers by how open their sowing window is in this zone and month, keep 10.
+    function boxCandidates() {
+      var m = month(), cool = KB.flower_kw.flower_cool || [];
+      var inBox = cat.filter(function (p) { return p.in_stock !== false && BOX_FLOWERS.indexOf(rawName(p).trim()) >= 0; });
+      return inBox.map(function (p, idx) {
+        var type = cool.some(function (k) { return rawName(p).indexOf(k) >= 0; }) ? 'flower_cool' : 'flower_warm';
+        var crop = { type: type }, win = windowOf(crop, a.zone), n = win.indexOf(m) >= 0 ? 0 : null;
+        if (n === null) for (var k = 1; k <= 11; k++) if (win.indexOf(addMonths(m, k)) >= 0) { n = k; break; }
+        var score = n === 0 ? 3 : n !== null && n <= 2 ? 2 : 0;
+        var why = (type === 'flower_cool' ? t.bxCool : t.bxWarm) + ' · ' +
+          (n === 0 ? t.bxNow : n !== null && n <= 2 ? t.bxSoon.replace('%m', monthName(addMonths(m, n))) : t.bxOff);
+        return { p: p, why: why, score: score, idx: idx };
+      }).sort(function (x, y) { return y.score - x.score || x.idx - y.idx; });
+    }
+    function boxPicks() {
+      var c = boxCandidates(), n = Math.min(BOX_SIZE, c.length);
+      // Each swap rotates one slot (from the last) to the next unused candidate.
+      var picks = c.slice(0, n), rest = c.slice(n);
+      for (var s = 0; s < swaps && rest.length; s++) {
+        var slot = n - 1 - (s % n), out = picks[slot];
+        picks[slot] = rest.shift(); rest.push(out);
+      }
+      return picks;
+    }
+    function boxResult() {
+      var picks = boxPicks(), box = cat.filter(function (p) { return p.slug === BOX_SLUG; })[0];
+      var h = '<p class="nbs-q">' + t.bxHead.replace('%s', SEASON_NAMES[SEASONS[month()]][L]).replace('%z', place()) + '</p>';
+      if (!picks.length || !box) return h + '<p>' + t.none + '</p>';
+      var single = picks.reduce(function (s, x) { return s + Number(x.p.sale_price || x.p.price); }, 0);
+      h += '<p class="nbs-grp">' + t.bxCount.replace('%n', picks.length) + '</p><ul class="nbs-list">' + picks.map(function (x, i) {
+        return '<li><img src="' + imgOf(x.p) + '" alt="" loading="lazy"><a href="' + urlOf(x.p) + '">' + shown(x.p) +
+          '<span class="why">' + x.why + '</span></a><span></span>' +
+          '<button type="button" class="nbs-one" data-swap="' + i + '">' + t.bxSwap + '</button></li>';
+      }).join('') + '</ul>';
+      h += '<div class="nbs-total"><span>' + shown(box) + '</span><span>' + cur(box.sale_price || box.price) + '</span></div>';
+      if (single > (box.sale_price || box.price)) h += '<p class="nbs-sub">' + t.bxSave.replace('%a', cur(single)) + '</p>';
+      h += '<button type="button" class="nbs-btn" data-box="1">' + t.bxAdd + '</button>';
+      h += '<div class="nbs-nav"><button type="button" class="nbs-btn ghost" data-nav="-1">' + t.edit + '</button></div>';
+      h += '<p class="nbs-note">' + t.bxNote + ' ' + t.note + '</p>';
+      el._box = { box: box, picks: picks };
+      return h;
+    }
     function row(x, i) {
       var p = x.p;
       return '<li><img src="' + imgOf(p) + '" alt="" loading="lazy"><a href="' + urlOf(p) + '">' + shown(p) +
@@ -427,6 +487,14 @@
         step = list[Math.max(0, Math.min(list.length - 1, i + Number(b.dataset.nav)))];
         render(); return;
       }
+      if (b.dataset.swap) { swaps++; render(); return; }
+      if (b.dataset.box) {
+        var bx = el._box; if (!bx) return;
+        b.disabled = true;
+        b.textContent = opts.onBox ? t.bxAdded : t.bxPreview;
+        if (opts.onBox) opts.onBox(bx.box, bx.picks.map(function (x) { return x.p; }));
+        return;
+      }
       if (b.dataset.add) { addItems(el._ids || [], b, true); return; }
       if (b.dataset.one) { addItems([(el._ids || [])[Number(b.dataset.one)]].filter(Boolean), b, false); return; }
       var v = b.dataset.v; if (v == null) return;
@@ -435,7 +503,7 @@
       } else if (step === 'split') { a.zone = v; a.crops = []; }
       else if (step === 'spot') { a.spot = v; if (!spot()[6]) a.sun = null; }
       else if (step === 'sun') a.sun = v;
-      else if (step === 'when') { a.when = Number(v); a.crops = []; showLater = false; }
+      else if (step === 'when') { a.when = Number(v); a.crops = []; showLater = false; swaps = 0; }
       else if (step === 'crops') {
         if (v === 'suggest') a.crops = a.crops.indexOf('suggest') >= 0 ? [] : ['suggest'];
         else {
