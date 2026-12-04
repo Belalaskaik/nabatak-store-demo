@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Seed page add to cart</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/store.css">
+<style>
+body{background:#ECEFE8;font-family:Cairo,sans-serif;margin:0;color:var(--ink)}
+.stage{display:grid;grid-template-columns:repeat(3,370px);gap:30px;justify-content:center;padding:28px 20px 34px}
+.opt h2{margin:0 0 2px;font-size:20px;color:var(--brand-d)}
+.opt .sub{margin:0 0 12px;font-size:13px;color:var(--soft);min-height:40px;line-height:1.55}
+.phone{position:relative;height:760px;background:#fff;border-radius:30px;border:9px solid #14231A;overflow:hidden;box-shadow:0 18px 50px rgba(20,35,26,.16)}
+.in{padding:12px 14px 90px}
+.lat{direction:ltr;text-align:right;font-style:italic;color:var(--soil);font-size:13px}
+.q{font-size:11px;background:#FFF4D6;color:#7A5A00;border-radius:5px;padding:0 5px}
+
+/* top of page */
+.pgal{position:relative}
+.pgal img{width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:var(--leaf-r);display:block}
+.pgal .badge{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.94);color:var(--brand-d);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.pgal .dotsnav{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.pgal .dotsnav i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}.pgal .dotsnav i:first-child{background:#fff}
+h1.n{font-size:22px;margin:10px 0 0;line-height:1.3}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.pr{color:var(--soil);font-weight:800;font-size:22px}
+.stars{font-size:12.5px;color:var(--soft)}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.mini span{background:var(--leaf-l);color:var(--brand-d);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.buy{display:flex;gap:8px;align-items:stretch}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.step b{width:34px;text-align:center;font-size:18px;color:var(--brand-d)}
+.step span{width:26px;text-align:center;font-weight:700}
+.go{flex:1;background:var(--brand);color:#fff;border-radius:14px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px}
+.go small{font-weight:600;opacity:.85}
+.boxbtn{margin-top:8px;border:1.5px dashed #C9A36A;background:#FBF8F1;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.boxbtn b{color:var(--soil)}.boxbtn small{color:var(--soft);font-size:12px}
+.tabby{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.tabby em{font-style:normal;background:#3bffc1;color:#0b2a1e;font-weight:800;padding:1px 8px;border-radius:5px;font-size:12px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.trust div{font-size:12px;background:var(--tone);border-radius:10px;padding:7px 9px}
+.more{display:block;text-align:center;margin-top:12px;color:var(--brand-d);font-weight:700;font-size:14px}
+
+/* info (B + E) */
+.pk{background:#E9D9BC;border-radius:6px;padding:14px 14px 12px;position:relative;box-shadow:inset 0 0 0 1px rgba(122,74,12,.18)}
+.pk .stamp{position:absolute;top:10px;left:10px;border:2px solid var(--brand);color:var(--brand);font-weight:800;font-size:10.5px;padding:1px 7px;border-radius:4px;transform:rotate(-6deg)}
+.pk h3{margin:0;font-size:20px;color:var(--brand-d);font-weight:800}
+.pk p{font-size:13.5px;line-height:1.7;margin:6px 0 8px}
+.pk table{width:100%;border-collapse:collapse;font-size:13px}
+.pk td{padding:5px 2px;border-top:1px dashed rgba(122,74,12,.35)}
+.pk td:first-child{color:#6b5634;width:42%}.pk td:last-child{font-weight:700}
+.fq{margin-top:12px;border-top:1px solid var(--line)}
+.fq div{border-bottom:1px solid var(--line);padding:10px 2px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.fq div::after{content:'+';color:var(--brand)}
+.fq p{font-weight:400;font-size:13.5px;line-height:1.7;margin:0;padding:0 2px 10px;border-bottom:1px solid var(--line);color:#33443A}
+.sticky{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 -8px 24px rgba(20,35,26,.08)}
+.sticky img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+.sticky .t{flex:1;line-height:1.25}.sticky .t b{display:block;font-size:13.5px}.sticky .t span{color:var(--soil);font-weight:800;font-size:14px}
+.sticky .go{flex:none;padding:11px 16px;font-size:14.5px}
+
+/* added sheet */
+.dim{position:absolute;inset:0;background:rgba(20,35,26,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 18px}
+.grab{width:42px;height:5px;border-radius:3px;background:#D6DBD3;margin:0 auto 10px}
+.ok{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand-d);font-size:17px}
+.ok i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
+.item{display:flex;gap:10px;align-items:center;margin:10px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.item div{flex:1}.item b{display:block}.item small{color:var(--soft)}
+.up{background:#FBF8F1;border:1px solid #EFE6D4;border-radius:var(--leaf-r);padding:12px}
+.up h4{margin:0;font-size:15px;color:var(--soil)}
+.up p{margin:2px 0 10px;font-size:13px;color:var(--soft)}
+.bar{height:7px;background:#EFE6D4;border-radius:4px;overflow:hidden;margin:-4px 0 10px}.bar i{display:block;height:100%;width:10%;background:var(--brand)}
+.ups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ups div{text-align:center;font-size:12px}
+.ups img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.ups span{display:inline-block;margin-top:4px;border:1.5px solid var(--brand);color:var(--brand-d);border-radius:999px;padding:1px 10px;font-weight:700}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts a{flex:1;text-align:center;border-radius:14px;padding:11px;font-weight:800;font-size:14.5px;text-decoration:none}
+.acts .p{background:var(--brand);color:#fff}.acts .g{background:var(--tone);color:var(--ink)}
+.note{grid-column:1/-1;font-size:13px;color:var(--soft);text-align:center;margin-top:-6px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1. top of the product page -->
+<div class="opt">
+  <h2>1 · أول ما تفتح الصفحة</h2>
+  <p class="sub">كل اللي يحتاجه للشراء فوق: السعر، 3 معلومات سريعة، زر أخضر كبير. «أضفها لبوكسك» يظهر للزهور فقط.</p>
+  <div class="phone"><div class="in">
+    <div class="pgal"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><span class="badge">❄️ زهرة شتوية</span><div class="dotsnav"><i></i><i></i><i></i></div></div>
+    <h1 class="n">ماثيولا مخلوط</h1>
+    <div class="lat">Matthiola incana · المنثور</div>
+    <div class="row"><span class="pr">10.93 ر.س</span><span class="stars">★★★★★ (التقييمات)</span></div>
+    <div class="mini"><span>🌸 تزهر بعد 90–105 يوم</span><span>☀️ شمس كاملة</span><span>🪴 تنفع بالأصيص</span></div>
+    <div class="buy"><div class="step"><b>+</b><span>1</span><b>−</b></div><div class="go">🛒 أضف للسلة</div></div>
+    <div class="boxbtn"><div><b>أو أضفها لبوكسك</b><br><small>10 زهور بـ 92 ر.س بدل 109.30</small></div><span>🎁 ←</span></div>
+    <div class="tabby"><span>4 دفعات بدون فوائد</span><em>tabby</em></div>
+    <div class="trust"><div>🚚 توصيل لكل المناطق خلال أسبوع</div><div>🌱 بذور أصلية باسم الصنف</div></div>
+    <a class="more">تعرّف عليها ↓</a>
+  </div></div>
+</div>
+
+<!-- 2. scrolled into the info, sticky bar -->
+<div class="opt">
+  <h2>2 · وهو يقرأ عنها</h2>
+  <p class="sub">بطاقة ظهر العبوة والأسئلة تحت الشراء، وشريط ثابت تحت يبقى ظاهر عشان يضيف بدون ما يرجع فوق.</p>
+  <div class="phone"><div class="in">
+    <div class="pk">
+      <div class="stamp">نباتك</div>
+      <h3>المنثور</h3>
+      <div class="lat">Matthiola incana · Stock</div>
+      <p>زهرة شتوية عطرية، أزهارها متراصّة على سنابل قائمة ورائحتها تشبه القرنفل. من أشهر زهور القطف.</p>
+      <table>
+        <tr><td>النوع</td><td>حولية</td></tr>
+        <tr><td>الموسم</td><td>شتوية ❄️</td></tr>
+        <tr><td>الطول</td><td>30–75 سم <span class="q">؟</span></td></tr>
+        <tr><td>تنبت خلال</td><td>7–14 يوم</td></tr>
+        <tr><td>تزهر بعد</td><td>90–105 يوم</td></tr>
+        <tr><td>الصنف</td><td>Double mixed · ممتلئة وألوان مخلوطة</td></tr>
+      </table>
+    </div>
+    <div class="fq">
+      <div>وش يعني «مزدوجة مخلوطة»؟</div>
+      <div>متى أزرعها؟</div>
+      <div>تنفع في أصيص بالبلكونة؟</div>
+      <div>وش أزرع معها؟</div>
+    </div>
+  </div>
+  <div class="sticky"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div class="t"><b>ماثيولا مخلوط</b><span>10.93 ر.س</span></div><div class="go">أضف للسلة</div></div>
+  </div>
+</div>
+
+<!-- 3. after adding -->
+<div class="opt">
+  <h2>3 · بعد ما يضيف</h2>
+  <p class="sub">نافذة صغيرة تأكد الإضافة وتقترح يكمّل بوكسه بزهور من نفس الموسم، بدل ما تنقله للسلة مباشرة.</p>
+  <div class="phone">
+    <div class="in" style="opacity:.5">
+      <div class="pgal"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""></div>
+      <h1 class="n">ماثيولا مخلوط</h1>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="ok"><i>✓</i>أُضيفت للسلة</div>
+      <div class="item"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div><b>ماثيولا مخلوط</b><small>1 × 10.93 ر.س</small></div></div>
+      <div class="up">
+        <h4>🎁 خلّها أول زهرة في بوكسك</h4>
+        <p>اختر 9 زهور ثانية بنفس الموسم، والبوكس كامل بـ 92 ر.س بدل 109.30</p>
+        <div class="bar"><i></i></div>
+        <div class="ups">
+          <div><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/e427b751-dbf0-495d-986c-530b6a398126.jpg" alt="">فم السمكة<br><span>+ للبوكس</span></div>
+          <div><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/7e8ed5f7-9de8-443a-9bc5-23753d6487b5.jpg" alt="">قرنفل صيني<br><span>+ للبوكس</span></div>
+          <div><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/4264500c-8db3-487a-a890-b6a9504e28cb.jpg" alt="">الاليسم<br><span>+ للبوكس</span></div>
+        </div>
+      </div>
+      <div class="acts"><a class="p">اذهب للسلة</a><a class="g">كمّل التسوق</a></div>
+    </div>
+  </div>
+</div>
+
+<p class="note">للخضار: نفس التصميم، و«أضفها لبوكسك» تُستبدل ببطاقات حجم العبوة (بكيت · 100 جرام · كيلو) فوق زر الإضافة.</p>
+</div>
+</body>
+</html>

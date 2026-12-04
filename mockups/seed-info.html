@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed info layout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/store.css">
+<style>
+body{background:#ECEFE8;font-family:Cairo,sans-serif;margin:0;color:var(--ink)}
+.stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:36px 24px;flex-wrap:wrap}
+.phone{width:390px;background:#fff;border-radius:34px;box-shadow:0 20px 60px rgba(20,35,26,.18);overflow:hidden;border:10px solid #14231A}
+.phone .in{padding:18px 16px 26px}
+.rules{width:440px;direction:rtl}
+.rules h2{font-size:22px;margin:0 0 6px;color:var(--brand-d)}
+.rules p.lead{margin:0 0 16px;color:var(--soft)}
+.rules ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;background:#fff;border-radius:var(--leaf-r);padding:12px 14px 12px 14px;margin-bottom:10px;position:relative;padding-inline-start:46px}
+.rules li::before{content:counter(r);position:absolute;inset-inline-start:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.rules b{display:block;color:var(--brand-d)}
+.rules small{color:var(--soft);font-size:13px;line-height:1.6;display:block}
+
+/* ---- the seed info block (what would go on every seed page) ---- */
+.pimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--leaf-r)}
+.ph1{font-size:22px;margin:12px 0 0}
+.ppr{color:var(--soil);font-weight:700;font-size:18px}
+.si{margin-top:18px}
+.si-id{background:var(--leaf-l);border-radius:var(--leaf-r);padding:14px}
+.si-id .k{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.02em}
+.si-id h3{margin:2px 0 2px;font-size:19px;color:var(--brand-d)}
+.si-id .aka{font-size:13px;color:var(--soft)}
+.si-id .lat{direction:ltr;text-align:right;font-style:italic;color:var(--soil);font-size:14px;margin-top:2px}
+.si-id p{margin:8px 0 0;line-height:1.75;font-size:15px}
+.si-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.si-facts div{border:1px solid var(--line);border-radius:14px;padding:9px 8px;text-align:center}
+.si-facts i{font-style:normal;display:block;font-size:18px;line-height:1.2}
+.si-facts small{display:block;font-size:11px;color:var(--soft)}
+.si-facts b{font-size:13px}
+.si-var{margin-top:12px;border:1.5px dashed #D9C9A8;background:#FBF8F1;border-radius:var(--leaf-r);padding:12px 14px}
+.si-var .k{font-size:12px;color:var(--soil);font-weight:700}
+.si-var h4{margin:2px 0 4px;font-size:16px}
+.si-var p{margin:0;font-size:14px;line-height:1.7}
+.dots{display:flex;gap:6px;margin-top:8px;align-items:center}
+.dots span{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.dots small{font-size:12px;color:var(--soft);margin-inline-start:4px}
+.si-why{margin-top:14px}
+.si-why h4,.si-pair h4{margin:0 0 8px;font-size:16px;color:var(--brand-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--tone);border-radius:999px;padding:6px 12px;font-size:13px}
+.si-guide{margin-top:14px;background:#FBF8F1;border:1px solid #EFE6D4;border-radius:var(--leaf-r);padding:12px 14px;font-size:14px;color:var(--soft)}
+.si-guide b{color:var(--brand-d)}
+.si-pair{margin-top:14px}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pair a{text-decoration:none;color:var(--ink);font-size:12px;text-align:center}
+.pair img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin-bottom:4px}
+.si-src{margin-top:14px;font-size:11.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.tag{display:inline-block;font-size:11px;background:#FFF4D6;color:#7A5A00;border-radius:6px;padding:1px 6px;margin-inline-start:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<div class="phone"><div class="in">
+  <img class="pimg" src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt="">
+  <h1 class="ph1">ماثيولا مخلوط</h1>
+  <div class="ppr">10.93 ر.س</div>
+
+  <section class="si">
+    <!-- 1. Identity -->
+    <div class="si-id">
+      <div class="k">تعرّف عليها</div>
+      <h3>الماثيولا (المنثور)</h3>
+      <div class="aka">بالإنجليزي: Stock</div>
+      <div class="lat">Matthiola incana · Brassicaceae</div>
+      <p>زهرة شتوية عطرية، تطلع أزهارها متراصّة على سنابل قائمة، ورائحتها قوية تشبه القرنفل وتزيد في المساء. من أشهر زهور القطف والتنسيق.</p>
+    </div>
+
+    <!-- 2. Quick facts: always the same 6 tiles in the same order -->
+    <div class="si-facts">
+      <div><i>🌱</i><small>النوع</small><b>حولية</b></div>
+      <div><i>❄️</i><small>الموسم</small><b>شتوية</b></div>
+      <div><i>☀️</i><small>الشمس</small><b>شمس كاملة</b></div>
+      <div><i>📏</i><small>الطول</small><b>30–75 سم <span class="tag">؟</span></b></div>
+      <div><i>🌸</i><small>تزهر بعد</small><b>90–105 يوم</b></div>
+      <div><i>👍</i><small>المستوى</small><b>سهلة</b></div>
+    </div>
+
+    <!-- 3. What is in this pack (the variety / breed) -->
+    <div class="si-var">
+      <div class="k">الصنف في العبوة</div>
+      <h4>Double mixed · مزدوجة مخلوطة</h4>
+      <p><b>مزدوجة</b> يعني أزهار ممتلئة بتلات كثيرة بدل الوردة البسيطة، و<b>مخلوطة</b> يعني ألوان متنوعة في نفس العبوة.</p>
+      <div class="dots"><span style="background:#F7F3EE"></span><span style="background:#F2B6C6"></span><span style="background:#C2477A"></span><span style="background:#9B6CC4"></span><span style="background:#6A2E7A"></span><small>ألوان متوقعة</small></div>
+    </div>
+
+    <!-- 4. Why grow it -->
+    <div class="si-why">
+      <h4>ليش تزرعها؟</h4>
+      <div class="chips"><span>💐 للقطف والمزهريات</span><span>👃 رائحة قوية</span><span>🪴 تناسب الأصص والبلكونة</span><span>🐝 تجذب الفراشات</span></div>
+    </div>
+
+    <!-- 5. The existing planting guide stays here -->
+    <div class="si-guide"><b>طريقة الزراعة</b> · أصيص · حديقة · مزرعة<br>(القسم الموجود حاليًا: العمق، الإنبات 7–14 يوم، المسافات، موسمها حسب منطقتك)</div>
+
+    <!-- 6. Pairs well with (same season, in the box) -->
+    <div class="si-pair">
+      <h4>تنسجم معها في بوكسك</h4>
+      <div class="pair">
+        <a href="#"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/e427b751-dbf0-495d-986c-530b6a398126.jpg" alt="">فم السمكة</a>
+        <a href="#"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/7e8ed5f7-9de8-443a-9bc5-23753d6487b5.jpg" alt="">قرنفل صيني</a>
+        <a href="#"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/4264500c-8db3-487a-a890-b6a9504e28cb.jpg" alt="">الاليسم</a>
+      </div>
+    </div>
+
+    <div class="si-src">المعلومات من مصادر زراعية منشورة (Johnny's Seeds وغيرها) · بانتظار مراجعة المهندس الزراعي</div>
+  </section>
+</div></div>
+
+<div class="rules">
+  <h2>قالب ثابت لكل صفحة بذرة</h2>
+  <p class="lead">نفس الأقسام بنفس الترتيب في كل منتج، والحقول الفارغة تختفي بدل ما نخمّن.</p>
+  <ol>
+    <li><b>تعرّف عليها</b><small>الاسم الشائع بالعربي + الأسماء الأخرى، الاسم الإنجليزي، الاسم العلمي والعائلة، وجملتين: «ما هي؟» بلغة بسيطة لشخص أول مرة يسمع فيها.</small></li>
+    <li><b>بطاقة سريعة (6 مربعات دائمًا)</b><small>النوع (حولية/معمّرة) · الموسم · الشمس · الطول · تزهر/تُحصد بعد · المستوى. نفس الأيقونات ونفس الترتيب لكل المنتجات، للخضار تصير «تُحصد بعد».</small></li>
+    <li><b>الصنف في العبوة</b><small>يشرح اسم الصنف المكتوب على العبوة (Sensation، Double mixed، هجين F1…) وش يعني للزبون، مع ألوان متوقعة للزهور أو شكل الثمرة للخضار.</small></li>
+    <li><b>ليش تزرعها؟</b><small>3–4 شارات فقط من قائمة ثابتة: قطف، رائحة، أصص، تجذب النحل، تتحمل الحر، للأكل الطازج، للطبخ، للتخزين…</small></li>
+    <li><b>طريقة الزراعة</b><small>القسم الموجود حاليًا، بدون تغيير.</small></li>
+    <li><b>تنسجم معها</b><small>3 بذور من نفس الموسم (للزهور: من البوكس، تقود لـ«كوّن بوكسك»).</small></li>
+    <li><b>المصدر والحالة</b><small>سطر صغير بالمصدر، وعلامة <span class="tag">؟</span> على أي رقم لم يتأكد منه المهندس.</small></li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Seed info options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/store.css">
+<style>
+body{background:#ECEFE8;font-family:Cairo,sans-serif;margin:0;color:var(--ink)}
+.stage{display:grid;grid-template-columns:repeat(4,370px);gap:28px;justify-content:center;padding:30px 20px 40px}
+.opt h2{margin:0 0 2px;font-size:20px;color:var(--brand-d)}
+.opt .sub{margin:0 0 12px;font-size:13px;color:var(--soft);min-height:40px;line-height:1.55}
+.phone{background:#fff;border-radius:30px;border:9px solid #14231A;overflow:hidden;box-shadow:0 18px 50px rgba(20,35,26,.16)}
+.in{padding:14px 14px 22px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.top img{width:70px;height:70px;border-radius:14px;object-fit:cover}
+.top b{display:block;font-size:17px}.top span{color:var(--soil);font-weight:700}
+.lat{direction:ltr;text-align:right;font-style:italic;color:var(--soil);font-size:13px}
+.q{font-size:11px;background:#FFF4D6;color:#7A5A00;border-radius:5px;padding:0 5px;margin-inline-start:3px}
+
+/* ---------- B: seed-packet back (kraft passport) ---------- */
+.pk{background:#E9D9BC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:6px;padding:16px 16px 14px;position:relative;box-shadow:inset 0 0 0 1px rgba(122,74,12,.18)}
+.pk::before{content:'';position:absolute;top:-6px;left:0;right:0;height:12px;background:radial-gradient(circle at 6px 0,transparent 6px,#E9D9BC 6.5px) repeat-x;background-size:12px 12px}
+.pk .stamp{position:absolute;top:12px;left:12px;border:2px solid var(--brand);color:var(--brand);font-weight:800;font-size:11px;padding:2px 8px;border-radius:4px;transform:rotate(-6deg)}
+.pk h3{margin:0;font-size:22px;color:var(--brand-d);font-weight:800}
+.pk .aka{font-size:12.5px;color:#6b5634}
+.pk p{font-size:14px;line-height:1.75;margin:8px 0 10px}
+.pk table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pk td{padding:6px 2px;border-top:1px dashed rgba(122,74,12,.35)}
+.pk td:first-child{color:#6b5634;width:42%}
+.pk td:last-child{font-weight:700}
+.pk .var{margin-top:10px;background:rgba(255,255,255,.55);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.65}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-inline-start:4px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.under{margin-top:12px;font-size:12px;color:var(--soft)}
+
+/* ---------- C: tabs ---------- */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs span{padding:8px 10px;font-size:13.5px;font-weight:700;color:var(--soft);border-bottom:3px solid transparent}
+.tabs span.on{color:var(--brand-d);border-color:var(--brand)}
+.tc h3{margin:0 0 2px;font-size:18px;color:var(--brand-d)}
+.tc p{font-size:14px;line-height:1.75;margin:8px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kv div{background:var(--tone);border-radius:12px;padding:8px 10px}
+.kv small{display:block;font-size:11px;color:var(--soft)}.kv b{font-size:13.5px}
+.ghost-tabs{margin-top:14px;display:grid;gap:6px}
+.ghost-tabs div{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--soft)}
+
+/* ---------- D: growth timeline ---------- */
+.tl-h{font-size:18px;margin:0;color:var(--brand-d)}
+.tl-p{font-size:14px;line-height:1.75;margin:6px 0 12px}
+.tl{position:relative;margin:6px 4px 4px;height:130px}
+.tl .bar{position:absolute;bottom:52px;right:0;left:0;height:6px;border-radius:6px;background:linear-gradient(to left,#C9A36A 0 12%,#8DBF7A 12% 55%,#307A3E 55%)}
+.tl .st{position:absolute;bottom:0;transform:translateX(50%);text-align:center;width:90px}
+.tl .st b{display:block;font-size:12.5px}.tl .st small{font-size:11px;color:var(--soft)}
+.tl .ic{position:absolute;bottom:62px;transform:translateX(50%);font-size:22px}
+.tl .ic.big{font-size:34px}
+.hgt{display:flex;align-items:flex-end;gap:10px;margin-top:14px;background:var(--leaf-l);border-radius:var(--leaf-r);padding:10px 12px}
+.hgt .ruler{width:10px;height:70px;border-radius:5px;background:repeating-linear-gradient(to top,#307A3E 0 2px,transparent 2px 10px);border:1px solid #9CC2A4}
+.hgt b{font-size:15px}.hgt small{display:block;font-size:12px;color:var(--soft)}
+.sw{margin-top:12px;display:flex;gap:6px;align-items:center;font-size:13px}
+.sw i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+
+/* ---------- E: questions (FAQ) ---------- */
+.fq{border-top:1px solid var(--line)}
+.fq details{border-bottom:1px solid var(--line);padding:11px 2px}
+.fq summary{list-style:none;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.fq summary::after{content:'+';color:var(--brand);font-size:18px;line-height:1}
+.fq details[open] summary::after{content:'−'}
+.fq p{margin:6px 0 0;font-size:14px;line-height:1.75;color:#33443A}
+.seo{margin-top:12px;font-size:11.5px;color:var(--brand);background:var(--leaf-l);border-radius:8px;padding:6px 8px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- B -->
+<div class="opt">
+  <h2>B · ظهر العبوة</h2>
+  <p class="sub">بطاقة كرافت مثل ظهر كيس البذور الحقيقي: جدول مواصفات بسيط. يربط الصفحة بهوية الشريط الكرافت والتغليف.</p>
+  <div class="phone"><div class="in">
+    <div class="top"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div><b>ماثيولا مخلوط</b><span>10.93 ر.س</span></div></div>
+    <div class="pk">
+      <div class="stamp">نباتك</div>
+      <h3>المنثور</h3>
+      <div class="aka">ماثيولا · Stock</div>
+      <div class="lat">Matthiola incana</div>
+      <p>زهرة شتوية عطرية، أزهارها متراصّة على سنابل قائمة ورائحتها تشبه القرنفل. من أشهر زهور القطف.</p>
+      <table>
+        <tr><td>النوع</td><td>حولية</td></tr>
+        <tr><td>الموسم</td><td>شتوية ❄️</td></tr>
+        <tr><td>الشمس</td><td>شمس كاملة</td></tr>
+        <tr><td>الطول</td><td>30–75 سم <span class="q">؟</span></td></tr>
+        <tr><td>تنبت خلال</td><td>7–14 يوم</td></tr>
+        <tr><td>تزهر بعد</td><td>90–105 يوم</td></tr>
+        <tr><td>تصلح لـ</td><td>قطف · أصص · رائحة</td></tr>
+      </table>
+      <div class="var"><b>الصنف:</b> Double mixed · أزهار ممتلئة البتلات وألوان مخلوطة <span class="dots"><i style="background:#F7F3EE"></i><i style="background:#F2B6C6"></i><i style="background:#C2477A"></i><i style="background:#9B6CC4"></i></span></div>
+    </div>
+    <div class="under">تحتها: طريقة الزراعة · تنسجم معها</div>
+  </div></div>
+</div>
+
+<!-- C -->
+<div class="opt">
+  <h2>C · تبويبات</h2>
+  <p class="sub">كل المعلومات في بطاقة واحدة بأربع تبويبات، الصفحة أقصر والزبون يفتح اللي يهمه.</p>
+  <div class="phone"><div class="in">
+    <div class="top"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div><b>ماثيولا مخلوط</b><span>10.93 ر.س</span></div></div>
+    <div class="tabs"><span class="on">ما هي؟</span><span>الصنف</span><span>الزراعة</span><span>تنسجم</span></div>
+    <div class="tc">
+      <h3>الماثيولا (المنثور)</h3>
+      <div class="lat">Matthiola incana · Stock</div>
+      <p>زهرة شتوية عطرية، أزهارها متراصّة على سنابل قائمة، ورائحتها قوية تشبه القرنفل وتزيد في المساء.</p>
+      <div class="kv">
+        <div><small>النوع</small><b>حولية</b></div>
+        <div><small>الموسم</small><b>شتوية</b></div>
+        <div><small>الشمس</small><b>شمس كاملة</b></div>
+        <div><small>الطول</small><b>30–75 سم <span class="q">؟</span></b></div>
+        <div><small>تزهر بعد</small><b>90–105 يوم</b></div>
+        <div><small>المستوى</small><b>سهلة</b></div>
+      </div>
+    </div>
+    <div class="ghost-tabs">
+      <div><b>الصنف:</b> شرح Double mixed + الألوان</div>
+      <div><b>الزراعة:</b> طريقة الزراعة الحالية</div>
+      <div><b>تنسجم:</b> 3 زهور من البوكس</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- D -->
+<div class="opt">
+  <h2>D · رحلة النبتة</h2>
+  <p class="sub">رسمة بصرية: من البذرة للزهرة على خط زمني، مع مسطرة الطول والألوان. يفهمها المبتدئ بنظرة.</p>
+  <div class="phone"><div class="in">
+    <div class="top"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div><b>ماثيولا مخلوط</b><span>10.93 ر.س</span></div></div>
+    <h3 class="tl-h">المنثور · زهرة شتوية عطرية</h3>
+    <div class="lat">Matthiola incana · Stock</div>
+    <p class="tl-p">أزهارها متراصّة على سنابل قائمة ورائحتها تشبه القرنفل، من أشهر زهور القطف.</p>
+    <div class="tl">
+      <div class="bar"></div>
+      <div class="ic" style="right:6%">🌰</div><div class="st" style="right:6%"><b>تزرعها</b><small>يوم 0</small></div>
+      <div class="ic" style="right:38%">🌱</div><div class="st" style="right:38%"><b>تنبت</b><small>7–14 يوم</small></div>
+      <div class="ic big" style="right:84%">🌸</div><div class="st" style="right:84%"><b>تزهر</b><small>90–105 يوم</small></div>
+    </div>
+    <div class="hgt"><div class="ruler"></div><div><b>30–75 سم <span class="q">؟</span></b><small>طولها عند الإزهار · شمس كاملة · حولية</small></div></div>
+    <div class="sw"><i style="background:#F7F3EE"></i><i style="background:#F2B6C6"></i><i style="background:#C2477A"></i><i style="background:#9B6CC4"></i><i style="background:#6A2E7A"></i><span>Double mixed: ممتلئة وألوان مخلوطة</span></div>
+    <div class="under">تحتها: طريقة الزراعة · تنسجم معها</div>
+  </div></div>
+</div>
+
+<!-- E -->
+<div class="opt">
+  <h2>E · أسئلة وأجوبة</h2>
+  <p class="sub">نفس المعلومات كأسئلة يسألها الزبون فعلًا. تُقرأ بسرعة، وتساعد في جوجل والذكاء الاصطناعي (FAQ schema).</p>
+  <div class="phone"><div class="in">
+    <div class="top"><img src="https://media.zid.store/cdn-cgi/image/fit=scale-down,width=770,height=770/https://media.zid.store/1ba1a90b-4024-4aee-9e43-c9615620514c/5b4b30ba-0d0c-4eb3-b00d-eda7dd527b51.jpg" alt=""><div><b>ماثيولا مخلوط</b><span>10.93 ر.س</span></div></div>
+    <div class="fq">
+      <details open><summary>وش هي الماثيولا؟</summary><p>زهرة شتوية عطرية تُعرف بالمنثور (Matthiola incana)، أزهارها على سنابل قائمة ورائحتها تشبه القرنفل.</p></details>
+      <details open><summary>وش يعني «مزدوجة مخلوطة»؟</summary><p>أزهار ممتلئة بتلات كثيرة، بألوان متنوعة في نفس العبوة: أبيض، وردي، بنفسجي.</p></details>
+      <details><summary>متى أزرعها؟</summary></details>
+      <details><summary>كم تطول ومتى تزهر؟</summary></details>
+      <details><summary>تنفع في أصيص بالبلكونة؟</summary></details>
+      <details><summary>وش أزرع معها؟</summary></details>
+    </div>
+    <div class="seo">✓ نفس الأسئلة تُضاف كـ FAQ schema في الصفحة</div>
+  </div></div>
+</div>
+
+</div>
+</body>
+</html>

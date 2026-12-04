@@ -50,7 +50,7 @@
     alsoNeed: "You'll also need", sameCat: 'More from this category', qtyUp: 'Increase', qtyDown: 'Decrease',
     finderIntro: 'Answer three questions and we suggest products that are in stock.',
     season: 'Pick your seed', seasonNew: 'New',
-    bundleTag: 'Savings box', bundleP: 'Pick your favourite seeds into one box and save.', bundleGo: 'Build your box', bundleHelp: 'Let the assistant fill it', boxIntro: 'Answer two questions and we pick 10 flower seeds for your region and season.', boxAdded: 'Your box (10 seeds) is in the cart', boxHas: 'In your box:',
+    bundleTag: 'Savings box', bundleP: 'Pick your favourite seeds into one box and save.', bundleGo: 'Build your box', bundleHelp: 'Let the assistant fill it', boxIntro: 'Answer two questions and we pick 10 flower seeds for your region and season.', boxAdded: 'Your box (10 seeds) is in the cart', boxHas: 'In your box:', toBox: 'Or add it to your box', toBoxSub: '10 flowers for %b instead of %s', pTrust1: 'Delivery to every region within a week', pTrust2: 'Original seeds, variety name on the pack', knowIt: 'Get to know it', addedOk: 'Added to your cart', inBoxOk: 'In your box (%n of 10)', boxStart: 'Make it the first flower in your box', boxProgress: 'Your box: %n of 10', boxLeft: 'Pick %n more from the same season; the full box is %b instead of %s', boxFull: 'Your box is full ✓', plusBox: '+ Box', boxAddedOne: 'Added to your box', goCart: 'Go to cart',
     askH: 'Not sure what to plant?', askP: 'Pick your seed by region and season, in four quick questions.', askQ: 'Where will you plant?', askMore: 'Other regions',
     seasonIntro: 'Tell us your region and where you plant, and we suggest what can be sown there this season.',
     emptyCart: 'Your cart is empty', keep: 'Continue shopping',
@@ -83,7 +83,7 @@
     alsoNeed: 'تحتاجه معها', sameCat: 'منتجات من نفس القسم', qtyUp: 'زيادة', qtyDown: 'إنقاص',
     finderIntro: 'أجب عن ثلاثة أسئلة ونرشّح لك من منتجات المتجر المتوفرة.',
     season: 'اختر بذرتك', seasonNew: 'جديد',
-    bundleTag: 'باقة التوفير', bundleP: 'اختر بذورك المفضلة في بوكس واحد ووفّر.', bundleGo: 'كوّن بوكسك', bundleHelp: 'خلّ المساعد يعبّي بوكسك', boxIntro: 'جاوب على سؤالين، ونختار لك 10 بذور زهور تناسب منطقتك وموسمك.', boxAdded: 'أُضيف بوكسك (10 بذور) إلى السلة', boxHas: 'في بوكسك:',
+    bundleTag: 'باقة التوفير', bundleP: 'اختر بذورك المفضلة في بوكس واحد ووفّر.', bundleGo: 'كوّن بوكسك', bundleHelp: 'خلّ المساعد يعبّي بوكسك', boxIntro: 'جاوب على سؤالين، ونختار لك 10 بذور زهور تناسب منطقتك وموسمك.', boxAdded: 'أُضيف بوكسك (10 بذور) إلى السلة', boxHas: 'في بوكسك:', toBox: 'أو أضفها لبوكسك', toBoxSub: '10 زهور بـ %b بدل %s', pTrust1: 'توصيل لكل المناطق خلال أسبوع', pTrust2: 'بذور أصلية باسم الصنف', knowIt: 'تعرّف عليها', addedOk: 'أُضيفت للسلة', inBoxOk: 'في بوكسك (%n من 10)', boxStart: 'خلّها أول زهرة في بوكسك', boxProgress: 'بوكسك: %n من 10', boxLeft: 'اختر %n زهور ثانية من نفس الموسم، والبوكس كامل بـ %b بدل %s', boxFull: 'بوكسك مكتمل ✓', plusBox: '+ للبوكس', boxAddedOne: 'أُضيفت لبوكسك', goCart: 'اذهب للسلة',
     askH: 'مو متأكد وش تزرع؟', askP: 'اختر بذرتك حسب منطقتك وموسمك، في أربعة أسئلة سريعة.', askQ: 'وين بتزرع؟', askMore: 'مناطق أخرى',
     seasonIntro: 'أخبرنا بمنطقتك ومكان زراعتك، ونرشّح لك ما يُزرع عندك في هذا الموسم.',
     emptyCart: 'سلة التسوق فارغة', keep: 'متابعة التسوق',
@@ -257,20 +257,27 @@
     var related = inCat(cat).filter(function (x) { return x.id !== p.id; }).slice(0, 3);
     var tools = C.filter(function (x) { return /مقص تقليم صغير|5 كيلو|كون بوكسك/.test(x.name) && x.id !== p.id; }).slice(0, 3);
     var isSeed = /بذور/.test(cat);
+    var SI = window.NabatakSeedInfo, box = boxProduct();
+    var inBox = !!(SI && box && window.NB_BOX.flowers.indexOf(String(p.name).trim()) >= 0);
+    var about = SI ? SI.about(p, C, lang, pUrl) : '';
     return '<div class="wrap"><p class="crumb"><a href="index.html">' + T.breadHome + '</a> › <a href="' + cUrl(cat) + '">' + catLabel(cat) + '</a> › ' + esc(nm(p)) + '</p>' +
-      '<div class="pdp"><div class="gallery"><img src="' + esc(p.img) + '" alt="' + esc(nm(p)) + '"></div><div>' +
-      '<p class="cat">' + catLabel(cat) + '</p><h1>' + esc(nm(p)) + '</h1>' +
+      '<div class="pdp"><div class="gallery"><img src="' + esc(p.img) + '" alt="' + esc(nm(p)) + '">' + (SI ? SI.badge(p, lang) : '') + '</div><div>' +
+      '<p class="cat">' + catLabel(cat) + '</p><h1>' + esc(nm(p)) + '</h1>' + (SI ? SI.latinLine(p, lang) : '') +
       '<div class="price">' + sar(priceOf(p)) + (p.sale_price && Number(p.sale_price) < Number(p.price) ? '<s>' + sar(p.price) + '</s>' : '') + '</div>' +
-      '<div class="qty"><button type="button" data-q="1" aria-label="' + T.qtyUp + '">+</button><span id="qty">1</span><button type="button" data-q="-1" aria-label="' + T.qtyDown + '">−</button></div>' +
+      (SI ? SI.chips(p, lang) : '') +
       (isSeed && window.NabatakSeedGuide ? window.NabatakSeedGuide.packCards(p, C, lang, pUrl, priceOf) : '') +
-      '<button class="atc" data-addq="' + p.id + '">' + ICON.cart + ' ' + T.add + '</button>' +
+      '<div class="buyrow"><div class="qty"><button type="button" data-q="1" aria-label="' + T.qtyUp + '">+</button><span id="qty">1</span><button type="button" data-q="-1" aria-label="' + T.qtyDown + '">−</button></div>' +
+      '<button class="atc" data-addq="' + p.id + '">' + ICON.cart + ' ' + T.add + '</button></div>' +
+      (inBox ? '<button type="button" class="boxbtn" data-tobox="' + p.id + '"><span><b>' + T.toBox + '</b><small>' + T.toBoxSub.replace('%b', sar(priceOf(box))).replace('%s', sar(priceOf(p) * BOXN)) + '</small></span><span aria-hidden="true">🎁</span></button>' : '') +
       '<div class="bnpl"><span>' + T.bnpl.replace('%m', monthly) + '</span><img src="' + TABBY + '" alt="Tabby" height="22"></div>' +
+      (isSeed ? '<div class="ptrust"><span>🚚 ' + T.pTrust1 + '</span><span>🌱 ' + T.pTrust2 + '</span></div>' : '') +
+      about +
       '<p style="margin-top:16px">' + T.desc.replace('%p', esc(nm(p))).replace('%d', isSeed ? T.descSeed : T.descTool) + '</p>' +
       (isSeed && window.NabatakSeedGuide ? window.NabatakSeedGuide.plantingGuide(p, lang, 'finder-season.html') : '') +
       '<p class="also-h">' + T.alsoNeed + '</p><div class="also">' + tools.map(card).join('') + '</div>' +
       '</div></div>' +
       (related.length ? '<section class="sec" style="padding-top:0"><h2>' + T.sameCat + '</h2><div class="plist">' + related.map(card).join('') + '</div></section>' : '') +
-      '</div><div class="sticky-atc"><strong>' + sar(priceOf(p)) + '</strong><button class="atc" data-addq="' + p.id + '">' + T.add + '</button></div>';
+      '</div><div class="sticky-atc"><img src="' + esc(p.img) + '" alt=""><span class="st"><b>' + esc(nm(p)) + '</b><strong>' + sar(priceOf(p)) + '</strong></span><button class="atc" data-addq="' + p.id + '">' + T.add + '</button></div>';
   }
 
   function finder() {
@@ -283,11 +290,50 @@
       '<h1>' + (BOXMODE ? T.bundleHelp : T.season) + '</h1><p>' + (BOXMODE ? T.boxIntro : T.seasonIntro) + '</p></div><div id="nb-season"></div><div style="height:30px"></div>';
   }
 
+  /* ---------- the box (10 flowers) and the "added" panel ---------- */
+  var BOXN = 10;
+  function boxProduct() { return C.filter(function (x) { return x.slug === 'كون-بوكسك-بنفسك'; })[0]; }
+  function picks() { try { return JSON.parse(localStorage.getItem('nb-box-picks') || '[]'); } catch (e) { return []; } }
+  function setPicks(a) { try { localStorage.setItem('nb-box-picks', JSON.stringify(a)); } catch (e) {} }
+  // Puts a flower in the box; the box itself goes in the cart once, with the picks listed under it.
+  function toBox(id) {
+    var a = picks(), bx = boxProduct(); if (!bx) return a;
+    if (a.indexOf(id) < 0 && a.length < BOXN) a.push(id);
+    setPicks(a);
+    var c = load(); if (!c[bx.id]) { c[bx.id] = 1; save(c); }
+    return a;
+  }
+  function closeSheet() { var s = document.getElementById('nb-sheet'); if (s) s.remove(); }
+  function sheet(p, n, viaBox) {
+    closeSheet();
+    var SI = window.NabatakSeedInfo, bx = boxProduct(), a = picks();
+    var isBoxFlower = !!(window.NB_BOX && window.NB_BOX.flowers.indexOf(String(p.name).trim()) >= 0);
+    var head = viaBox ? T.inBoxOk.replace('%n', a.length) : T.addedOk;
+    var item = viaBox ? '' : '<div class="sh-item"><img src="' + esc(p.img) + '" alt=""><span><b>' + esc(nm(p)) + '</b><small>' + n + ' × ' + sar(priceOf(p)) + '</small></span></div>';
+    var up = '';
+    if (isBoxFlower && bx && SI) {
+      var more = SI.pairs(p, C, lang).filter(function (x) { return a.indexOf(x.id) < 0; });
+      var left = BOXN - a.length;
+      up = '<div class="sh-up"><h4>🎁 ' + (a.length ? T.boxProgress.replace('%n', a.length) : T.boxStart) + '</h4>' +
+        '<p>' + (left > 0 ? T.boxLeft.replace('%n', viaBox || a.length ? left : BOXN - 1).replace('%b', sar(priceOf(bx))).replace('%s', sar(priceOf(p) * BOXN)) : T.boxFull) + '</p>' +
+        '<div class="sh-bar"><i style="width:' + Math.max(a.length, viaBox ? 1 : 0) / BOXN * 100 + '%"></i></div>' +
+        (left > 0 && more.length ? '<div class="sh-ups">' + more.map(function (x) {
+          return '<div><img src="' + esc(x.img) + '" alt=""><span>' + esc(nm(x)) + '</span><button type="button" data-tobox="' + x.id + '" data-keep="' + p.id + '">' + T.plusBox + '</button></div>';
+        }).join('') + '</div>' : '') +
+        (left > 0 ? '<a class="sh-fill" href="finder-season.html?mode=box">' + T.bundleHelp + ' ←</a>' : '') + '</div>';
+    }
+    var el = document.createElement('div');
+    el.id = 'nb-sheet';
+    el.innerHTML = '<div class="sh-dim" data-close="1"></div><div class="sh" role="dialog" aria-modal="true" aria-label="' + esc(head) + '"><div class="sh-grab"></div>' +
+      '<div class="sh-ok"><i>✓</i>' + head + '</div>' + item + up +
+      '<div class="sh-acts"><a class="btn" href="cart.html">' + T.goCart + '</a><button type="button" class="btn ghost" data-close="1">' + T.keep + '</button></div></div>';
+    document.body.appendChild(el);
+  }
   function boxPicksNote(p) {
     if (p.slug !== 'كون-بوكسك-بنفسك') return '';
     var ids = []; try { ids = JSON.parse(localStorage.getItem('nb-box-picks') || '[]'); } catch (e) {}
     var names = ids.map(byId).filter(Boolean).map(nm);
-    return names.length ? '<br><small class="muted">' + T.boxHas + ' ' + esc(names.join(EN ? ', ' : '، ')) + '</small>' : '';
+    return names.length ? '<br><small class="muted">' + T.boxHas + ' (' + names.length + '/10) ' + esc(names.join(EN ? ', ' : '، ')) + '</small>' : '';
   }
   var FREE = 150; // illustrative free-shipping threshold until the store sets one
   function cart() {
@@ -353,12 +399,30 @@
   }
   var qty = 1;
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.add[data-add],[data-addq],[data-q],[data-rm]'); if (!b) return;
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
+    var b = e.target.closest('.add[data-add],[data-addq],[data-q],[data-rm],[data-tobox]'); if (!b) return;
+    if (b.dataset.tobox) {
+      // From the "added" panel: the flower just added moves from the cart into the box as its first pick.
+      if (b.dataset.keep && picks().indexOf(b.dataset.keep) < 0) {
+        var c0 = load(); if (c0[b.dataset.keep]) { c0[b.dataset.keep] -= 1; if (c0[b.dataset.keep] <= 0) delete c0[b.dataset.keep]; save(c0); }
+        toBox(b.dataset.keep);
+      }
+      toBox(b.dataset.tobox); badge();
+      var keep = byId(b.dataset.keep || b.dataset.tobox);
+      if (keep) sheet(keep, 1, !b.dataset.keep);
+      if (b.dataset.keep) toast(T.boxAddedOne);
+      return;
+    }
     if (b.dataset.add) { add(b.dataset.add, 1); b.textContent = T.added; b.classList.add('done'); toast(T.addedToast); }
-    if (b.dataset.addq) { add(b.dataset.addq, qty); toast(T.addedN.replace('%n', qty)); }
+    if (b.dataset.addq) { add(b.dataset.addq, qty); var ap = byId(b.dataset.addq); if (ap) sheet(ap, qty, false); else toast(T.addedN.replace('%n', qty)); }
     if (b.dataset.q) { qty = Math.max(1, qty + Number(b.dataset.q)); document.getElementById('qty').textContent = qty; }
-    if (b.dataset.rm) { var c = load(); delete c[b.dataset.rm]; save(c); document.getElementById('main').innerHTML = cart(); }
+    if (b.dataset.rm) { var c = load(); delete c[b.dataset.rm]; save(c); var bxp = boxProduct(); if (bxp && b.dataset.rm === bxp.id) setPicks([]); document.getElementById('main').innerHTML = cart(); }
   });
+  // Sticky add bar on phones: only once the main add button has scrolled out of view.
+  var mainAtc = document.querySelector('.buyrow .atc'), stickyBar = document.querySelector('.sticky-atc');
+  if (mainAtc && stickyBar && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { stickyBar.classList.toggle('on', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); }).observe(mainAtc);
+  } else if (stickyBar) stickyBar.classList.add('on');
   var s = document.getElementById('sort');
   if (s) s.addEventListener('change', function () { qs.set('sort', s.value); location.search = qs.toString(); });
 })();

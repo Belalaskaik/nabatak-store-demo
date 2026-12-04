@@ -136,12 +136,9 @@
     }
   };
 
-  // The flowers the live «كون بوكسك بنفسك» bundle accepts (Zid dynamic bundle, 10 picks; checked on nabatak.sa 2026-12-04).
-  var BOX_SLUG = 'كون-بوكسك-بنفسك', BOX_SIZE = 10;
-  var BOX_FLOWERS = ['فلوكس ابيض', 'اقحوان توتش', 'فم السمكة', 'ايبوميا جراندفلورا', 'الاليسم لوبلريا ماري تيما', 'داليا', 'فيربينيا مخلوط',
-    'جوديتا مخلوط', 'بيتونيا رد', 'خطمية', 'زينيا اليجانسليلبوت', 'داليا فيرابليس', 'سنتاوريا دوارف الوان', 'قرنفل صيني', 'جيلارديا', 'اقحوان',
-    'اقحوان مخلوط', 'دلفينم', 'سلفيا مخلوط', 'ماثيولا مخلوط', 'جازانيا', 'ايبوميا تريكولو ازرق', 'اقحوان دوارف', 'سيناريا داستي ملير سلفر داست',
-    'كوزموس', 'ثيسبيشيا', 'تاجيتس مخلوط', 'اجيراتم', 'جمفرينا', 'بذور زهور استر البينوس (النجمة الألبية)'];
+  // The flowers the live «كون بوكسك بنفسك» bundle accepts: window.NB_BOX in nb-seed-info.js.
+  var BOX = window.NB_BOX || { slug: 'كون-بوكسك-بنفسك', size: 10, flowers: [] };
+  var BOX_SLUG = BOX.slug, BOX_SIZE = BOX.size, BOX_FLOWERS = BOX.flowers;
 
   var CSS = '.nbs{font-family:inherit;color:#14231A;max-width:780px;margin:0 auto;padding:16px}' +
     '.nbs h2{font-size:1.6rem;margin:0 0 4px}.nbs-sub{color:#4D5C52;margin:0 0 12px}' +
